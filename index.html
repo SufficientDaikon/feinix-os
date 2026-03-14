@@ -3,2089 +3,1456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Feinix OS — The AI-First Operating System</title>
-<meta name="description" content="Feinix is an operating system designed from the ground up for AI. Every system service speaks MCP. AI agents are first-class citizens.">
+<title>Feinix OS — Documentation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
-/* ========================================================
-   CSS CUSTOM PROPERTIES
-   ======================================================== */
-:root {
-  --bg-primary: #08080a;
-  --bg-surface: #111114;
-  --bg-card: #18181c;
-  --bg-card-hover: #1e1e24;
-  --border: #2a2a32;
-  --border-subtle: #1e1e26;
-  --text-primary: #e8e6e3;
-  --text-secondary: #9a9a9e;
-  --text-muted: #5a5a60;
-  --accent: #ff6b35;
-  --accent-warm: #ff8f5e;
-  --accent-glow: rgba(255, 107, 53, 0.15);
-  --accent-ember: #e85d26;
-  --success: #4ade80;
-  --info: #60a5fa;
-  --sidebar-w: 260px;
-  --font-heading: 'Space Grotesk', sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;--bg-card:#12121a;--bg-sidebar:#0d0d15;--border:#1e1e2e;
+  --accent:#ff6b35;--teal:#4ecdc4;--text:#e8e6e3;--text-muted:#a09c97;
+  --font-body:'Inter',sans-serif;--font-head:'Space Grotesk',sans-serif;--font-mono:'JetBrains Mono',monospace;
+  --radius-card:12px;--radius-sm:8px;--sidebar-w:260px;
 }
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:15px;line-height:1.7;min-height:100vh}
 
-/* ========================================================
-   RESET & BASE
-   ======================================================== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body {
-  font-family: var(--font-body);
-  background: var(--bg-primary);
-  color: var(--text-secondary);
-  line-height: 1.7;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-img { max-width: 100%; display: block; }
-a { color: var(--accent); text-decoration: none; transition: color 0.2s; }
-a:hover { color: var(--accent-warm); }
+/* ── LAYOUT ─────────────────────────────────────────────────── */
+.layout{display:flex;min-height:100vh}
+.sidebar{width:var(--sidebar-w);flex-shrink:0;position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:0 0 24px}
+.sidebar::-webkit-scrollbar{width:4px}.sidebar::-webkit-scrollbar-track{background:transparent}.sidebar::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px}
+.main-content{flex:1;min-width:0;padding-bottom:80px}
 
-/* ========================================================
-   LAYOUT — DESKTOP GRID
-   ======================================================== */
-.page-grid {
-  display: grid;
-  grid-template-columns: var(--sidebar-w) 1fr;
-  min-height: 100vh;
-}
-.main-content {
-  min-width: 0;
-}
+/* ── SIDEBAR ─────────────────────────────────────────────────── */
+.sidebar-logo{padding:24px 20px 20px;border-bottom:1px solid var(--border)}
+.sidebar-logo span{font-family:var(--font-head);font-size:1.2rem;font-weight:700;color:var(--text);letter-spacing:-0.02em}
+.sidebar-logo .accent{color:var(--accent)}
+.sidebar-nav{padding:16px 12px;flex:1}
+.sidebar-nav .nav-section{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);padding:12px 8px 6px}
+.sidebar-nav a{display:block;padding:7px 12px;font-size:13px;color:var(--text-muted);text-decoration:none;border-radius:6px;transition:color .15s,background .15s;border-left:2px solid transparent;margin-bottom:1px}
+.sidebar-nav a:hover{color:var(--text);background:rgba(255,107,53,.06)}
+.sidebar-nav a.active{color:var(--accent);background:rgba(255,107,53,.08);border-left-color:var(--accent)}
+.sidebar-badge{margin:0 16px 8px;padding:10px 14px;background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.2);border-radius:var(--radius-sm);font-size:12px;color:var(--accent);font-weight:500;text-align:center}
 
-/* ========================================================
-   SIDEBAR
-   ======================================================== */
-#sidebar {
-  position: fixed;
-  top: 0; left: 0;
-  width: var(--sidebar-w);
-  height: 100vh;
-  background: var(--bg-surface);
-  border-right: 1px solid var(--border-subtle);
-  display: flex;
-  flex-direction: column;
-  z-index: 100;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-#sidebar::-webkit-scrollbar { width: 4px; }
-#sidebar::-webkit-scrollbar-track { background: transparent; }
-#sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+/* ── HAMBURGER ───────────────────────────────────────────────── */
+.hamburger{display:none;position:fixed;top:16px;left:16px;z-index:1100;width:40px;height:40px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.hamburger span{display:block;width:18px;height:2px;background:var(--text);border-radius:2px;transition:.2s}
+.sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:999}
 
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 1.5rem 1.25rem;
-  border-bottom: 1px solid var(--border-subtle);
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.05rem;
-  color: var(--text-primary);
-  white-space: nowrap;
-}
-.nav-logo-icon { font-size: 1.3rem; }
+/* ── SECTIONS ─────────────────────────────────────────────────── */
+section{padding:64px 60px;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:none}
+.section-label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+h1,h2,h3,h4,h5{font-family:var(--font-head);font-weight:700;line-height:1.2;letter-spacing:-.02em}
+h2{font-size:2rem;color:var(--text);margin-bottom:16px}
+h3{font-size:1.35rem;color:var(--text);margin:32px 0 12px}
+h4{font-size:1.05rem;color:var(--text);margin:20px 0 8px}
+p{color:var(--text-muted);margin-bottom:16px}
+p:last-child{margin-bottom:0}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+strong{color:var(--text);font-weight:600}
 
-.nav-links {
-  list-style: none;
-  padding: 1rem 0;
-  flex: 1;
-}
-.nav-links li a {
-  display: block;
-  padding: 0.55rem 1.25rem;
-  font-family: var(--font-body);
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  border-left: 3px solid transparent;
-  transition: all 0.2s;
-}
-.nav-links li a:hover {
-  color: var(--text-secondary);
-  background: rgba(255,255,255,0.02);
-}
-.nav-links li a.active {
-  color: var(--accent);
-  border-left-color: var(--accent);
-  background: var(--accent-glow);
-}
+/* ── HERO ─────────────────────────────────────────────────────── */
+#hero{padding:80px 60px 72px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-120px;left:-80px;width:600px;height:600px;background:radial-gradient(circle,rgba(255,107,53,.12) 0%,transparent 70%);pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:-80px;right:60px;width:400px;height:400px;background:radial-gradient(circle,rgba(78,205,196,.07) 0%,transparent 70%);pointer-events:none}
+.hero-eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:20px}
+.hero-title{font-family:var(--font-head);font-size:clamp(3.5rem,8vw,6rem);font-weight:700;letter-spacing:-.04em;line-height:1;margin-bottom:16px;background:linear-gradient(135deg,#fff 30%,var(--accent) 60%,var(--teal) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-subtitle{font-family:var(--font-head);font-size:1.5rem;font-weight:500;color:var(--text);margin-bottom:12px}
+.hero-tagline{font-size:1.05rem;color:var(--text-muted);max-width:600px;margin-bottom:40px;line-height:1.6}
+.hero-tagline code{font-family:var(--font-mono);font-size:.9rem;color:var(--teal);background:rgba(78,205,196,.1);padding:2px 6px;border-radius:4px}
+.hero-stats{display:flex;gap:16px;flex-wrap:wrap}
+.stat-badge{padding:10px 20px;border:1px solid var(--border);border-radius:50px;font-size:13px;font-weight:500;color:var(--text);background:var(--bg-card);position:relative;overflow:hidden}
+.stat-badge::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,107,53,.08),rgba(78,205,196,.04));opacity:0}
+.stat-badge:hover::before{opacity:1}
+.stat-badge .num{color:var(--accent);font-weight:700;margin-right:6px}
 
-.nav-footer {
-  padding: 1.25rem;
-  border-top: 1px solid var(--border-subtle);
-}
-.nav-version {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  letter-spacing: 0.05em;
-}
+/* ── CARDS ─────────────────────────────────────────────────────── */
+.card-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.card-grid.cols-2 .card{flex:1 1 calc(50% - 8px);min-width:260px}
+.card-grid.cols-3 .card{flex:1 1 calc(33% - 12px);min-width:240px}
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:rgba(255,107,53,.3);transform:translateY(-2px)}
+.card-icon{font-size:1.5rem;margin-bottom:12px}
+.card-title{font-family:var(--font-head);font-size:.95rem;font-weight:600;color:var(--text);margin-bottom:8px}
+.card-desc{font-size:13px;color:var(--text-muted);line-height:1.6}
+.card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tag{font-size:11px;padding:3px 8px;border-radius:4px;background:rgba(255,107,53,.1);color:var(--accent);border:1px solid rgba(255,107,53,.2);font-family:var(--font-mono)}
 
-/* Hamburger — hidden on desktop */
-.hamburger {
-  display: none;
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 200;
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  width: 44px;
-  height: 44px;
-  cursor: pointer;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  gap: 5px;
-}
-.hamburger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  background: var(--text-primary);
-  border-radius: 1px;
-  transition: all 0.3s;
-}
-.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger.open span:nth-child(2) { opacity: 0; }
-.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+/* ── CODE BLOCKS ─────────────────────────────────────────────────── */
+.code-block{background:#0d0d14;border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden;margin:24px 0}
+.code-block-header{background:var(--bg-card);padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px}
+.code-block-header .lang{font-size:12px;font-weight:600;color:var(--text-muted);font-family:var(--font-mono)}
+.code-block-header .dots{display:flex;gap:6px}
+.code-block-header .dots span{width:10px;height:10px;border-radius:50%}
+.code-block-header .dots span:nth-child(1){background:#ff5f57}
+.code-block-header .dots span:nth-child(2){background:#ffbd2e}
+.code-block-header .dots span:nth-child(3){background:#28ca41}
+.code-block pre{padding:20px;overflow-x:auto;font-family:var(--font-mono);font-size:13px;line-height:1.7;color:#c9d1d9;white-space:pre}
+.code-block pre .kw{color:#ff7b72}
+.code-block pre .ty{color:#79c0ff}
+.code-block pre .st{color:#a5d6ff}
+.code-block pre .cm{color:#8b949e;font-style:italic}
+.code-block pre .nm{color:#ffa657}
+.code-block pre .pu{color:#c9d1d9}
 
-.sidebar-overlay {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.6);
-  z-index: 90;
-}
+/* ── TABLES ─────────────────────────────────────────────────────── */
+.table-wrap{overflow-x:auto;margin:24px 0;border-radius:var(--radius-card);border:1px solid var(--border)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead{background:var(--bg-card)}
+thead th{padding:12px 16px;text-align:left;font-family:var(--font-head);font-size:12px;font-weight:600;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+tbody td{padding:11px 16px;border-top:1px solid var(--border);color:var(--text-muted);vertical-align:top;line-height:1.5}
+tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tbody tr:hover td{background:rgba(255,107,53,.04)}
+.badge-sev{font-size:11px;padding:2px 8px;border-radius:4px;font-weight:600}
+.sev-critical{background:rgba(255,0,0,.15);color:#ff6b6b}
+.sev-high{background:rgba(255,150,0,.15);color:#ffa64d}
+.sev-med{background:rgba(255,220,0,.15);color:#ffd700}
+.sev-low{background:rgba(78,205,196,.15);color:var(--teal)}
 
-/* ========================================================
-   TYPOGRAPHY
-   ======================================================== */
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  color: var(--text-primary);
-  line-height: 1.2;
-}
-h2 {
-  font-size: 2.8rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
-}
-h3 {
-  font-size: 1.4rem;
-  font-weight: 600;
-  margin-bottom: 1rem;
-  margin-top: 2.5rem;
-}
+/* ── IPC TIER CARDS ─────────────────────────────────────────────── */
+.ipc-tier{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:24px 28px;margin-bottom:16px;display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start}
+.ipc-tier-head{min-width:200px}
+.ipc-tier-num{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.ipc-tier-name{font-family:var(--font-head);font-size:1.1rem;font-weight:700;color:var(--text);margin-bottom:6px}
+.ipc-tier-lat{font-family:var(--font-mono);font-size:1.4rem;font-weight:500;color:var(--teal)}
+.ipc-tier-stats{display:flex;gap:24px;flex:1;flex-wrap:wrap}
+.ipc-stat{display:flex;flex-direction:column;gap:3px}
+.ipc-stat-label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted)}
+.ipc-stat-val{font-size:14px;font-weight:500;color:var(--text)}
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-bottom: 0.75rem;
-  display: block;
-}
+/* ── SECURITY LAYERS ─────────────────────────────────────────────── */
+.defense-layers{display:flex;flex-direction:column;gap:8px;margin:24px 0}
+.defense-layer{display:flex;align-items:center;gap:16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 20px}
+.defense-layer-num{font-family:var(--font-mono);font-size:1.1rem;font-weight:700;color:var(--accent);width:28px;flex-shrink:0}
+.defense-layer-info h5{font-family:var(--font-head);font-size:.9rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.defense-layer-info p{font-size:12px;color:var(--text-muted);margin:0}
+.defense-layer-badge{margin-left:auto;font-size:11px;padding:3px 10px;border-radius:4px;font-weight:600;white-space:nowrap}
+.badge-kernel{background:rgba(255,107,53,.12);color:var(--accent)}
+.badge-agent{background:rgba(78,205,196,.12);color:var(--teal)}
+.badge-ipc{background:rgba(150,100,255,.12);color:#b794f4}
+.badge-human{background:rgba(255,215,0,.1);color:#ffd700}
 
-/* ========================================================
-   SECTIONS
-   ======================================================== */
-.section {
-  padding: 6rem 3rem;
-  max-width: 960px;
-  margin: 0 auto;
-}
-.section + .section {
-  border-top: 1px solid var(--border-subtle);
-}
-.section p {
-  font-size: 1.05rem;
-  line-height: 1.8;
-  color: var(--text-secondary);
-  margin-bottom: 1.25rem;
-}
+/* ── ROADMAP TIMELINE ─────────────────────────────────────────────── */
+.timeline{position:relative;padding-left:32px;margin-top:32px}
+.timeline::before{content:'';position:absolute;left:11px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--accent),var(--teal))}
+.timeline-item{position:relative;margin-bottom:40px}
+.timeline-dot{position:absolute;left:-32px;top:6px;width:22px;height:22px;border-radius:50%;border:2px solid var(--accent);background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:var(--accent);font-family:var(--font-mono)}
+.timeline-content{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:20px 24px}
+.timeline-phase{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px}
+.timeline-title{font-family:var(--font-head);font-size:1.05rem;font-weight:700;color:var(--text);margin-bottom:8px}
+.timeline-desc{font-size:13px;color:var(--text-muted);margin-bottom:14px}
+.milestone-list{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.milestone-list li{font-size:12px;padding:3px 10px;background:rgba(78,205,196,.07);border:1px solid rgba(78,205,196,.15);border-radius:4px;color:var(--teal);font-family:var(--font-mono)}
 
-/* ========================================================
-   SCROLL REVEAL
-   ======================================================== */
-.reveal {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-}
-.reveal.revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-.reveal:nth-child(2) { transition-delay: 0.1s; }
-.reveal:nth-child(3) { transition-delay: 0.15s; }
-.reveal:nth-child(4) { transition-delay: 0.2s; }
+/* ── DUAL VIEW ─────────────────────────────────────────────────────── */
+.dual-view{display:flex;gap:16px;margin:24px 0;flex-wrap:wrap}
+.dual-view .view-panel{flex:1;min-width:240px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);overflow:hidden}
+.view-panel-header{padding:10px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px}
+.view-panel-header .panel-title{font-size:12px;font-weight:600;color:var(--text-muted)}
+.view-panel-header .panel-badge{font-size:10px;padding:2px 8px;border-radius:4px;font-weight:600}
+.panel-badge-human{background:rgba(255,107,53,.12);color:var(--accent)}
+.panel-badge-agent{background:rgba(78,205,196,.12);color:var(--teal)}
+.view-panel pre{padding:16px;font-family:var(--font-mono);font-size:12px;color:#c9d1d9;line-height:1.6;overflow-x:auto;white-space:pre}
 
-/* ========================================================
-   HERO
-   ======================================================== */
-.hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-  padding: 2rem;
-}
-.hero::before {
-  content: '';
-  position: absolute;
-  inset: -50%;
-  width: 200%;
-  height: 200%;
-  background:
-    radial-gradient(ellipse 60% 50% at 30% 40%, rgba(255, 107, 53, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 60% at 70% 60%, rgba(232, 93, 38, 0.05) 0%, transparent 70%);
-  animation: heroGlow 12s ease-in-out infinite alternate;
-  pointer-events: none;
-  z-index: 0;
-}
-@keyframes heroGlow {
-  0% { transform: translate(0%, 0%) scale(1); opacity: 1; }
-  33% { transform: translate(2%, -3%) scale(1.05); opacity: 0.8; }
-  66% { transform: translate(-3%, 2%) scale(0.97); opacity: 1; }
-  100% { transform: translate(1%, 1%) scale(1.03); opacity: 0.85; }
-}
-.hero-content {
-  position: relative;
-  z-index: 1;
-}
-.hero-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.2em;
-  color: var(--accent);
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-}
-.hero-title {
-  font-family: var(--font-heading);
-  font-size: 10rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  letter-spacing: -0.02em;
-  line-height: 1;
-  margin-bottom: 0.5rem;
-}
-.hero-tagline {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  font-weight: 500;
-  color: var(--accent);
-  margin-bottom: 1.5rem;
-}
-.hero-subtitle {
-  font-family: var(--font-body);
-  font-size: 1.1rem;
-  color: var(--text-secondary);
-  max-width: 600px;
-  margin: 0 auto 3rem;
-  line-height: 1.8;
-}
-.scroll-indicator {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  animation: scrollBounce 2.4s ease-in-out infinite;
-}
-.scroll-indicator svg {
-  width: 18px;
-  height: 18px;
-  stroke: var(--text-muted);
-}
-@keyframes scrollBounce {
-  0%, 100% { transform: translateY(0); opacity: 0.6; }
-  50% { transform: translateY(8px); opacity: 1; }
-}
+/* ── UNIQUE DIFFERENTIATORS ─────────────────────────────────────────── */
+.diff-list{list-style:none;margin-top:24px;display:flex;flex-direction:column;gap:12px}
+.diff-list li{display:flex;gap:16px;align-items:flex-start;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 20px}
+.diff-list li .diff-num{font-family:var(--font-mono);font-size:.85rem;color:var(--accent);font-weight:700;min-width:28px;margin-top:2px}
+.diff-list li .diff-body strong{color:var(--text);font-weight:600;font-size:.95rem}
+.diff-list li .diff-body p{font-size:13px;color:var(--text-muted);margin:4px 0 0}
 
-/* ========================================================
-   CARDS
-   ======================================================== */
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-top: 2rem;
-}
-.card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  position: relative;
-  transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0; right: 0;
-  height: 2px;
-  background: var(--accent);
-  border-radius: 12px 12px 0 0;
-}
-.card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(255, 107, 53, 0.06);
-}
-.card-icon {
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--accent-glow);
-  border-radius: 10px;
-  margin-bottom: 1rem;
-}
-.card-icon svg {
-  width: 20px;
-  height: 20px;
-  stroke: var(--accent);
-  fill: none;
-  stroke-width: 1.5;
-}
-.card h4 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  margin-bottom: 0.5rem;
-}
-.card p {
-  font-size: 0.9rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin-bottom: 0;
-}
+/* ── QUOTE BLOCK ─────────────────────────────────────────────────────── */
+.quote-block{border-left:3px solid var(--accent);padding:20px 28px;background:rgba(255,107,53,.04);border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:32px 0}
+.quote-block p{font-family:var(--font-head);font-size:1.1rem;font-weight:500;color:var(--text);font-style:italic;margin:0}
 
-/* ========================================================
-   BLOCKQUOTE
-   ======================================================== */
-blockquote {
-  border-left: 3px solid var(--accent);
-  padding-left: 1.5rem;
-  margin: 2rem 0;
-  font-style: italic;
-  font-size: 1.15rem;
-  line-height: 1.8;
-  color: var(--text-primary);
-}
+/* ── AUDIENCE GRID ─────────────────────────────────────────────────────── */
+.audience-grid{display:flex;flex-wrap:wrap;gap:16px;margin-top:24px}
+.audience-card{flex:1 1 calc(25% - 12px);min-width:180px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-card);padding:20px}
+.audience-card h4{font-family:var(--font-head);font-size:.9rem;font-weight:700;color:var(--text);margin-bottom:10px}
+.audience-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.audience-card ul li{font-size:12px;color:var(--text-muted);padding-left:14px;position:relative}
+.audience-card ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:10px}
 
-/* ========================================================
-   ARCHITECTURE DIAGRAM
-   ======================================================== */
-.arch-diagram {
-  margin: 2.5rem 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-}
-.arch-layer {
-  border: 1px solid var(--border-subtle);
-  padding: 1rem 1.25rem;
-  position: relative;
-}
-.arch-layer + .arch-layer {
-  border-top: none;
-}
-.arch-layer-label {
-  font-size: 0.65rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-.arch-layer-content {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-}
-.arch-chip {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.45rem 0.85rem;
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-.arch-chip small {
-  display: block;
-  font-size: 0.6rem;
-  margin-top: 0.2rem;
-}
-.arch-chip--accent { border-color: var(--accent); }
-.arch-chip--accent small { color: var(--accent); }
-.arch-layer--top {
-  background: var(--bg-surface);
-  text-align: center;
-  border-radius: 10px 10px 0 0;
-}
-.arch-layer--agents {
-  border-left: 3px solid var(--accent);
-}
-.arch-layer--ipc {
-  border-left: 3px solid var(--accent-ember);
-}
-.arch-layer--kernel {
-  border-left: 3px solid var(--accent);
-  background: rgba(255,107,53,0.03);
-}
-.arch-layer--hw {
-  background: var(--bg-primary);
-  border-radius: 0 0 10px 10px;
-}
-.arch-layer--hw .arch-chip { color: var(--text-muted); }
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+footer{padding:40px 60px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+.footer-left{font-size:13px;color:var(--text-muted)}
+.footer-right{display:flex;gap:20px}
+.footer-right a{font-size:13px;color:var(--text-muted);text-decoration:none;transition:color .15s}
+.footer-right a:hover{color:var(--accent)}
 
-.arch-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-.arch-pill {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 0.3rem 0.75rem;
-  font-size: 0.7rem;
-  color: var(--text-secondary);
-  font-family: var(--font-mono);
-}
+/* ── MISC ─────────────────────────────────────────────────────── */
+ul.feature-list{list-style:none;margin:12px 0;display:flex;flex-direction:column;gap:6px}
+ul.feature-list li{font-size:13px;color:var(--text-muted);padding-left:18px;position:relative}
+ul.feature-list li::before{content:'✦';position:absolute;left:0;color:var(--teal);font-size:9px;top:4px}
+.info-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.info-label{font-size:12px;font-weight:600;color:var(--text-muted);min-width:120px}
+.info-val{font-size:13px;color:var(--text)}
+hr.section-sep{border:none;border-top:1px solid var(--border);margin:32px 0}
+.two-col{display:flex;gap:32px;flex-wrap:wrap;margin-top:16px}
+.two-col>div{flex:1;min-width:240px}
 
-/* IPC specific colors */
-.ipc-info { color: var(--info); }
-.ipc-success { color: var(--success); }
-.ipc-accent { color: var(--accent); }
-
-/* ========================================================
-   AGENT CARDS
-   ======================================================== */
-.agent-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-top: 2rem;
-}
-.agent-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 10px 10px 0;
-  padding: 1.25rem;
-  transition: border-color 0.25s, transform 0.25s;
-}
-.agent-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.agent-card h4 {
-  font-size: 0.95rem;
-  font-weight: 600;
-  margin-bottom: 0.4rem;
-}
-.agent-card p {
-  font-size: 0.85rem;
-  line-height: 1.6;
-  margin-bottom: 0;
-}
-.agent-card--user {
-  border-style: dashed;
-  border-left-style: dashed;
-  border-color: var(--accent-warm);
-}
-.agent-card--user:hover { border-color: var(--accent); }
-
-/* ========================================================
-   TIMELINE (PROGRESSIVE BOOT)
-   ======================================================== */
-.boot-timeline {
-  display: flex;
-  gap: 0;
-  margin-top: 2rem;
-  overflow-x: auto;
-  padding-bottom: 1rem;
-  position: relative;
-}
-.boot-timeline::before {
-  content: '';
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  right: 22px;
-  height: 2px;
-  background: var(--border);
-  z-index: 0;
-}
-.boot-phase {
-  flex: 1;
-  min-width: 180px;
-  text-align: center;
-  position: relative;
-  z-index: 1;
-  padding: 0 0.75rem;
-}
-.boot-phase-circle {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  border: 2px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 1rem;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  background: var(--bg-primary);
-}
-.boot-phase--active .boot-phase-circle {
-  border-color: var(--accent);
-  background: var(--accent-glow);
-  color: var(--accent);
-}
-.boot-phase h4 {
-  font-size: 0.9rem;
-  margin-bottom: 0.25rem;
-}
-.boot-phase .phase-time {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-  margin-bottom: 0.4rem;
-}
-.boot-phase p {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  margin-bottom: 0;
-}
-
-/* ========================================================
-   SECURITY LAYERS
-   ======================================================== */
-.security-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  margin-top: 2rem;
-}
-.security-layer {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--accent);
-  border-radius: 0 12px 12px 0;
-  padding: 1.5rem;
-  display: flex;
-  gap: 1.25rem;
-  align-items: flex-start;
-  transition: border-color 0.25s, transform 0.25s;
-}
-.security-layer:hover {
-  border-color: var(--accent);
-  transform: translateX(4px);
-}
-.security-num {
-  font-family: var(--font-mono);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1;
-  min-width: 36px;
-}
-.security-body h4 {
-  font-size: 1rem;
-  margin-bottom: 0.4rem;
-}
-.security-body p {
-  font-size: 0.9rem;
-  margin-bottom: 0;
-}
-
-.callout-box {
-  background: rgba(255, 107, 53, 0.06);
-  border: 1px solid rgba(255, 107, 53, 0.25);
-  border-radius: 12px;
-  padding: 1.5rem;
-  margin-top: 2.5rem;
-}
-.callout-box h4 {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 1.05rem;
-  margin-bottom: 0.6rem;
-  color: var(--accent);
-}
-.callout-box p { margin-bottom: 0; font-size: 0.95rem; }
-
-/* ========================================================
-   SPLIT COMPARISON (DISPLAY)
-   ======================================================== */
-.split-compare {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin: 2rem 0;
-}
-.compare-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: border-color 0.25s;
-}
-.compare-card:hover { border-color: var(--accent); }
-.compare-card h4 {
-  font-size: 1rem;
-  margin-bottom: 1.25rem;
-}
-.compare-card--muted h4 { color: var(--text-muted); }
-.compare-card--accent h4 { color: var(--accent); }
-.compare-flow {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.flow-step {
-  padding: 0.6rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.flow-step .flow-arrow {
-  color: var(--text-muted);
-  font-size: 0.7rem;
-}
-.compare-card--muted .flow-step { color: var(--text-muted); }
-.compare-card--accent .flow-step { color: var(--text-secondary); }
-.compare-card--accent .flow-arrow { color: var(--accent); }
-
-/* ========================================================
-   CODE BLOCK
-   ======================================================== */
-.code-block {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 2rem 0;
-}
-.code-header {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1rem;
-  background: var(--bg-surface);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.code-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-.code-dot--red { background: #ff5f57; }
-.code-dot--yellow { background: #febc2e; }
-.code-dot--green { background: #28c840; }
-.code-filename {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-left: 0.5rem;
-}
-.code-body {
-  padding: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.8;
-  overflow-x: auto;
-  color: var(--text-secondary);
-}
-.code-body .ck { color: var(--info); }       /* keys */
-.code-body .cs { color: var(--success); }    /* strings */
-.code-body .cv { color: var(--accent); }     /* variables */
-.code-body .cc { color: var(--text-muted); } /* comments */
-
-/* ========================================================
-   TERMINAL
-   ======================================================== */
-.terminal {
-  background: #0a0a0d;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  overflow: hidden;
-  margin: 2rem 0;
-}
-.terminal-header {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.75rem 1rem;
-  background: #0f0f13;
-  border-bottom: 1px solid var(--border-subtle);
-}
-.terminal-title {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--text-muted);
-  margin-left: 0.5rem;
-}
-.terminal-body {
-  padding: 1.25rem 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  line-height: 1.9;
-}
-.terminal-prompt {
-  color: var(--accent);
-}
-.terminal-input {
-  color: var(--text-primary);
-}
-.terminal-output {
-  color: var(--text-secondary);
-  padding-left: 0.25rem;
-}
-.terminal-success { color: var(--success); }
-.terminal-dim { color: var(--text-muted); }
-
-/* ========================================================
-   APP TYPE BADGES
-   ======================================================== */
-.badge-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.75rem;
-  margin: 2rem 0;
-}
-.badge-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem 1.25rem;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  text-align: center;
-  transition: border-color 0.25s, transform 0.25s;
-}
-.badge-card:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.badge-card--accent {
-  border-color: var(--accent);
-}
-
-/* ========================================================
-   COMPAT STACK
-   ======================================================== */
-.compat-stack {
-  margin: 2rem 0;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--border);
-}
-.compat-row {
-  display: flex;
-  border-bottom: 1px solid var(--border-subtle);
-  background: var(--bg-card);
-}
-.compat-row:last-child { border-bottom: none; }
-.compat-cell {
-  padding: 0.9rem 1.25rem;
-  flex: 1;
-  color: var(--text-secondary);
-}
-.compat-cell + .compat-cell { border-left: 1px solid var(--border-subtle); }
-.compat-row--top { background: rgba(255,107,53,0.05); }
-.compat-row--bridge { background: var(--bg-surface); }
-.compat-row--kernel { border-left: 3px solid var(--accent); }
-.compat-row--hw { background: var(--bg-primary); }
-.compat-row--hw .compat-cell { color: var(--text-muted); }
-.compat-row--full .compat-cell { flex: none; width: 100%; }
-
-.stat-callout {
-  text-align: center;
-  margin: 3rem 0;
-  padding: 2rem;
-}
-.stat-number {
-  font-family: var(--font-heading);
-  font-size: 6rem;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1;
-}
-.stat-label {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  margin-top: 0.5rem;
-}
-.stat-note {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  max-width: 500px;
-  margin: 0.75rem auto 0;
-}
-
-/* ========================================================
-   MESH NETWORK
-   ======================================================== */
-.mesh-diagram {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: auto auto auto;
-  gap: 1.5rem 3rem;
-  margin: 2.5rem 0;
-  position: relative;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-}
-.mesh-node {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  text-align: center;
-  position: relative;
-  transition: border-color 0.25s, transform 0.25s;
-}
-.mesh-node:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-.mesh-icon { font-size: 1.5rem; margin-bottom: 0.4rem; }
-.mesh-name {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--text-primary);
-}
-.mesh-hw {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  margin-top: 0.2rem;
-}
-.mesh-node--server {
-  grid-column: 1 / -1;
-  max-width: 300px;
-  margin: 0 auto;
-}
-.mesh-node--iot {
-  grid-column: 1 / -1;
-  max-width: 260px;
-  margin: 0 auto;
-}
-.mesh-protocol {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-  position: absolute;
-}
-
-.feature-grid-2col {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  margin: 2rem 0;
-}
-.feature-item {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  padding: 0.75rem 0;
-}
-.feature-bullet {
-  color: var(--accent);
-  font-size: 1rem;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-}
-.feature-item p { font-size: 0.9rem; margin-bottom: 0; }
-.feature-item code {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  background: var(--bg-card);
-  padding: 0.15rem 0.4rem;
-  border-radius: 4px;
-  color: var(--accent);
-}
-
-/* ========================================================
-   ROADMAP
-   ======================================================== */
-.roadmap-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  margin: 2rem 0;
-}
-.roadmap-card {
-  background: var(--bg-card);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 1.25rem;
-  text-align: center;
-  transition: border-color 0.25s, transform 0.25s;
-}
-.roadmap-card:hover {
-  transform: translateY(-2px);
-  border-color: var(--accent);
-}
-.roadmap-card--active {
-  background: var(--accent-glow);
-  border-color: var(--accent);
-}
-.roadmap-num {
-  font-family: var(--font-mono);
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  margin-bottom: 0.5rem;
-}
-.roadmap-card--active .roadmap-num { color: var(--accent); }
-.roadmap-card h4 {
-  font-size: 0.95rem;
-  margin-bottom: 0.4rem;
-}
-.roadmap-card p {
-  font-size: 0.82rem;
-  margin-bottom: 0.5rem;
-}
-.roadmap-badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.6rem;
-  border-radius: 20px;
-  border: 1px solid var(--border);
-  color: var(--text-muted);
-}
-.roadmap-badge--active {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #fff;
-}
-
-/* ========================================================
-   TABLE
-   ======================================================== */
-.decisions-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 2rem 0;
-  font-size: 0.9rem;
-}
-.decisions-table th {
-  background: var(--bg-surface);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-weight: 500;
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: left;
-  padding: 0.85rem 1rem;
-  border: 1px solid var(--border-subtle);
-}
-.decisions-table td {
-  padding: 0.8rem 1rem;
-  border: 1px solid var(--border-subtle);
-  color: var(--text-secondary);
-}
-.decisions-table tbody tr:nth-child(even) { background: var(--bg-card); }
-.decisions-table tbody tr:hover { background: var(--bg-card-hover); }
-.decisions-table .td-choice {
-  font-family: var(--font-mono);
-  color: var(--accent);
-  font-size: 0.85rem;
-  white-space: nowrap;
-}
-
-/* ========================================================
-   UNIQUE
-   ======================================================== */
-.unique-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.25rem;
-  margin: 2rem 0;
-}
-.unique-item {
-  display: flex;
-  gap: 0.85rem;
-  align-items: flex-start;
-}
-.unique-num {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--accent);
-  min-width: 28px;
-  margin-top: 0.1rem;
-  flex-shrink: 0;
-}
-.unique-item p {
-  font-size: 0.95rem;
-  margin-bottom: 0;
-}
-.unique-item strong { color: var(--text-primary); }
-
-.closing-statement {
-  text-align: center;
-  margin-top: 4rem;
-  padding: 3rem 0;
-  border-top: 1px solid var(--border-subtle);
-}
-.closing-statement p {
-  font-family: var(--font-heading);
-  font-size: 1.5rem;
-  line-height: 1.6;
-  color: var(--text-primary);
-  max-width: 700px;
-  margin: 0 auto;
-  font-weight: 500;
-}
-.closing-underline {
-  display: block;
-  width: 60px;
-  height: 3px;
-  background: var(--accent);
-  margin: 1.5rem auto 0;
-  border-radius: 2px;
-}
-
-/* ========================================================
-   FOOTER
-   ======================================================== */
-footer {
-  border-top: 1px solid var(--border);
-  background: var(--bg-surface);
-  text-align: center;
-  padding: 4rem 2rem;
-}
-.footer-logo {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.2rem;
-  color: var(--text-primary);
-  margin-bottom: 0.5rem;
-}
-.footer-logo span { margin-right: 0.4rem; }
-footer .footer-phase {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.3rem;
-}
-footer .footer-stats {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  margin-bottom: 1.5rem;
-}
-.footer-links {
-  display: flex;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-  flex-wrap: wrap;
-}
-.footer-link {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.45rem 1rem;
-  transition: all 0.2s;
-}
-.footer-link:hover {
-  color: var(--accent);
-  border-color: var(--accent);
-}
-footer .footer-sign-off {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-  font-style: italic;
-}
-
-/* ========================================================
-   MOBILE RESPONSIVE
-   ======================================================== */
-@media (max-width: 1023px) {
-  .page-grid {
-    grid-template-columns: 1fr;
-  }
-  #sidebar {
-    transform: translateX(-100%);
-    transition: transform 0.35s ease;
-    width: 280px;
-  }
-  #sidebar.open {
-    transform: translateX(0);
-  }
-  .hamburger {
-    display: flex;
-  }
-  .sidebar-overlay.open {
-    display: block;
-  }
-  .section { padding: 4rem 1.5rem; }
-  h2 { font-size: 2rem; }
-  .hero-title { font-size: 5rem; }
-  .card-grid { grid-template-columns: 1fr; }
-  .agent-grid { grid-template-columns: 1fr 1fr; }
-  .split-compare { grid-template-columns: 1fr; }
-  .badge-grid { grid-template-columns: 1fr 1fr; }
-  .roadmap-grid { grid-template-columns: 1fr 1fr; }
-  .unique-grid { grid-template-columns: 1fr; }
-  .feature-grid-2col { grid-template-columns: 1fr; }
-  .mesh-diagram { grid-template-columns: 1fr; gap: 1rem; }
-  .mesh-node--server, .mesh-node--iot { max-width: 100%; }
-  .decisions-table { font-size: 0.8rem; display: block; overflow-x: auto; }
-}
-
-@media (max-width: 767px) {
-  .hero-title { font-size: 3.5rem; }
-  .hero-tagline { font-size: 1.15rem; }
-  h2 { font-size: 1.7rem; }
-  .section { padding: 3rem 1.25rem; }
-  .agent-grid { grid-template-columns: 1fr; }
-  .badge-grid { grid-template-columns: 1fr 1fr; }
-  .roadmap-grid { grid-template-columns: 1fr; }
-  .boot-timeline { flex-direction: column; }
-  .boot-timeline::before {
-    top: 0; bottom: 0;
-    left: 22px;
-    width: 2px;
-    height: auto;
-    right: auto;
-  }
-  .boot-phase {
-    text-align: left;
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    min-width: 0;
-    padding: 0.5rem 0;
-  }
-  .boot-phase-circle { margin: 0; flex-shrink: 0; }
-  .arch-layer-content { flex-direction: column; }
-  .compat-row { flex-direction: column; }
-  .compat-cell + .compat-cell { border-left: none; border-top: 1px solid var(--border-subtle); }
-  .stat-number { font-size: 4rem; }
-}
-
-/* ========================================================
-   PRINT
-   ======================================================== */
-@media print {
-  nav, .hamburger, .sidebar-overlay, .scroll-indicator { display: none !important; }
-  body { background: #fff; color: #222; }
-  .page-grid { grid-template-columns: 1fr; }
-  .hero { min-height: auto; padding: 2rem 0; }
-  .hero::before { display: none; }
-  .hero-title { font-size: 3rem; color: #111; }
-  .section { padding: 2rem 0; }
-  .card, .agent-card, .security-layer, .roadmap-card, .mesh-node { border-color: #ccc; background: #fafafa; }
-  h2, h3, h4 { color: #111; }
-  .section-label { color: #c55a20; }
+/* ── RESPONSIVE ─────────────────────────────────────────────────────── */
+@media (max-width:768px){
+  .hamburger{display:flex}
+  .sidebar{position:fixed;left:-280px;top:0;transition:left .3s ease;z-index:1000;height:100vh}
+  .sidebar.open{left:0}
+  .sidebar-overlay.visible{display:block}
+  .main-content{width:100%}
+  section{padding:48px 24px}
+  #hero{padding:64px 24px 56px}
+  .hero-title{font-size:3.5rem}
+  footer{padding:32px 24px}
+  .ipc-tier{gap:16px}
+  .ipc-tier-head{min-width:unset;width:100%}
+  .audience-card{flex:1 1 calc(50% - 8px)}
+  h2{font-size:1.6rem}
+}
+@media (max-width:480px){
+  .audience-card{flex:1 1 100%}
+  .card-grid.cols-3 .card,.card-grid.cols-2 .card{flex:1 1 100%}
+  .hero-stats{flex-direction:column}
 }
 </style>
 </head>
 <body>
 
-<!-- ======================================================
-     SIDEBAR NAVIGATION
-     ====================================================== -->
+<!-- Hamburger -->
 <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
   <span></span><span></span><span></span>
 </button>
-<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<div class="sidebar-overlay" id="overlay"></div>
 
-<div class="page-grid">
-<nav id="sidebar">
-  <div class="nav-logo">
-    <span class="nav-logo-icon">🔥</span>
-    <span>Feinix OS</span>
-  </div>
-  <ul class="nav-links">
-    <li><a href="#what-is-feinix">What is Feinix?</a></li>
-    <li><a href="#architecture">Architecture</a></li>
-    <li><a href="#agent-system">The Agent System</a></li>
-    <li><a href="#security">Security</a></li>
-    <li><a href="#display-ui">Display &amp; UI</a></li>
-    <li><a href="#package-management">Package Management</a></li>
-    <li><a href="#compatibility">Compatibility</a></li>
-    <li><a href="#networking">Networking</a></li>
-    <li><a href="#roadmap">Roadmap</a></li>
-    <li><a href="#technical-decisions">Technical Decisions</a></li>
-    <li><a href="#unique">What Makes Feinix Unique</a></li>
-  </ul>
-  <div class="nav-footer">
-    <span class="nav-version">Phase 0 · 2026</span>
-  </div>
-</nav>
+<div class="layout">
 
-<!-- ======================================================
-     MAIN CONTENT
-     ====================================================== -->
-<main class="main-content">
+  <!-- ─── SIDEBAR ─────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>🔥 <span class="accent">Feinix</span> OS</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">Overview</div>
+      <a href="#hero">Home</a>
+      <a href="#what-is-feinix">What is Feinix?</a>
+      <div class="nav-section">Core Systems</div>
+      <a href="#architecture">Architecture</a>
+      <a href="#agent-system">Agent System</a>
+      <a href="#ipc-system">IPC System</a>
+      <a href="#security">Security</a>
+      <div class="nav-section">Subsystems</div>
+      <a href="#display-ui">Display &amp; UI</a>
+      <a href="#package-management">Package Management</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#networking">Networking</a>
+      <div class="nav-section">Reference</div>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#technical-decisions">Technical Decisions</a>
+      <a href="#unique">Why Feinix?</a>
+    </nav>
+    <div class="sidebar-badge">Phase 0 · 2026</div>
+  </aside>
 
-<!-- ======================================================
-     SECTION 1: HERO
-     ====================================================== -->
-<section class="hero" id="hero">
-  <div class="hero-content">
-    <div class="hero-label">Research Documentation 2026</div>
-    <h1 class="hero-title">FEINIX</h1>
-    <div class="hero-tagline">The AI-First Operating System</div>
-    <p class="hero-subtitle">Where every system service speaks MCP and AI agents are first-class citizens.</p>
-  </div>
-  <div class="scroll-indicator">
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <polyline points="6 9 12 15 18 9"></polyline>
-    </svg>
-    scroll to explore
-  </div>
-</section>
+  <!-- ─── MAIN ─────────────────────────────────────────────────── -->
+  <main class="main-content">
 
-<!-- ======================================================
-     SECTION 3: WHAT IS FEINIX?
-     ====================================================== -->
-<section class="section" id="what-is-feinix">
-  <span class="section-label reveal">01 / Overview</span>
-  <h2 class="reveal">What is Feinix?</h2>
-
-  <p class="reveal">Feinix is an operating system designed from the ground up for AI. Unlike traditional OSes where AI is bolted on as an afterthought — Copilot on Windows, Siri on macOS — Feinix makes AI agents first-class citizens at every level of the system.</p>
-
-  <blockquote class="reveal">In Feinix, an AI agent can do anything a human can — and more — without relying on screenshots, pixel scraping, or fragile tool wrappers. The OS speaks MCP natively.</blockquote>
-
-  <div class="card-grid">
-    <div class="card reveal">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87L18.18 22 12 18.56 5.82 22 7 14.14l-5-4.87 6.91-1.01L12 2z"/></svg>
+    <!-- ── HERO ────────────────────────────────────────────────── -->
+    <section id="hero">
+      <div class="hero-eyebrow">Research Documentation · v0.1</div>
+      <h1 class="hero-title">FEINIX</h1>
+      <div class="hero-subtitle">The AI-First Operating System</div>
+      <p class="hero-tagline">
+        Every system service is an <code>MCP server</code>. Every AI agent is a first-class citizen.
+        Built from the ground up for the age of intelligent computing.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-badge"><span class="num">10</span> System Agents</div>
+        <div class="stat-badge"><span class="num">3</span>-Tier IPC</div>
+        <div class="stat-badge"><span class="num">Sub-μs</span> latency</div>
       </div>
-      <h4>MCP-Native</h4>
-      <p>Every system service — filesystem, networking, display, input — is an MCP server. The Model Context Protocol isn't an add-on, it's the foundation.</p>
-    </div>
-    <div class="card reveal">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-      </div>
-      <h4>Agent-First</h4>
-      <p>AI agents have the same access as any system process. No adapters, no wrappers, no hacks. Direct tool calls to the kernel.</p>
-    </div>
-    <div class="card reveal">
-      <div class="card-icon">
-        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-      </div>
-      <h4>Human-Friendly</h4>
-      <p>Feinix isn't just for agents. Every interface has a dual mode — beautiful visual UI for humans, structured data for agents. Both are first-class.</p>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ======================================================
-     SECTION 4: ARCHITECTURE
-     ====================================================== -->
-<section class="section" id="architecture">
-  <span class="section-label reveal">02 / Architecture</span>
-  <h2 class="reveal">Dual-Kernel Architecture</h2>
+    <!-- ── SECTION 1: What is Feinix? ──────────────────────────── -->
+    <section id="what-is-feinix">
+      <div class="section-label">Overview</div>
+      <h2>What is Feinix?</h2>
+      <p>Feinix is an AI-first operating system where every system service is an <strong>MCP (Model Context Protocol) server</strong> and AI agents are first-class OS citizens. Unlike traditional operating systems where AI is retrofitted on top — Copilot on Windows, Siri on macOS, Gemini on Android — Feinix is designed from the ground up for agent-native interaction.</p>
+      <p>The name "Feinix" is a wordplay on <strong>phoenix</strong> (rebirth, renewal) + Linux — a reimagining of the OS from first principles, rising from the foundations of decades of systems research.</p>
 
-  <p class="reveal">Feinix has two kernels working in tandem: a <strong style="color:var(--text-primary)">Hardware Kernel</strong> (Rust microkernel) for memory, scheduling, and interrupts, and an <strong style="color:var(--text-primary)">Agent Kernel</strong> (AI orchestrator) that manages all sub-agents and bridges human intent to system actions.</p>
-
-  <div class="arch-diagram reveal">
-    <!-- Layer 0: Human / Remote Agents -->
-    <div class="arch-layer arch-layer--top">
-      <div class="arch-layer-label">External Interface</div>
-      <div style="color:var(--text-secondary); text-align:center;">Human Users &nbsp;/&nbsp; Remote Agents</div>
-    </div>
-
-    <!-- Layer 1: Agent Kernel -->
-    <div class="arch-layer arch-layer--agents">
-      <div class="arch-layer-label">Agent Kernel</div>
-      <div class="arch-layer-content">
-        <div class="arch-chip arch-chip--accent">Router Model <small>(1–3B params)</small></div>
-        <div class="arch-chip arch-chip--accent">Reasoner <small>(7–70B+ params)</small></div>
-        <div class="arch-chip arch-chip--accent">State Machine <small>(fallback)</small></div>
-      </div>
-    </div>
-
-    <!-- Layer 2: Sub-agents -->
-    <div class="arch-layer">
-      <div class="arch-layer-label">Sub-Agents</div>
-      <div class="arch-pills">
-        <span class="arch-pill">FS Agent</span>
-        <span class="arch-pill">Net Agent</span>
-        <span class="arch-pill">Display Agent</span>
-        <span class="arch-pill">Input Agent</span>
-        <span class="arch-pill">Security Agent</span>
-        <span class="arch-pill">Inference Agent</span>
-        <span class="arch-pill">Package Agent</span>
-      </div>
-    </div>
-
-    <!-- Layer 3: IPC -->
-    <div class="arch-layer arch-layer--ipc">
-      <div class="arch-layer-label">Tiered IPC</div>
-      <div class="arch-layer-content">
-        <div class="arch-chip">
-          <span class="ipc-info">Tier 3: JSON-RPC MCP</span>
-          <small class="ipc-info">Agent-facing · ~15–30μs</small>
+      <h3>Core Philosophy</h3>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">🤖</div>
+          <div class="card-title">Agents as Primary Citizens</div>
+          <div class="card-desc">Not applications, not add-ons. AI agents are a core architectural concept — the primary abstraction through which the system is accessed and extended.</div>
         </div>
-        <div class="arch-chip">
-          <span class="ipc-success">Tier 2: Binary MCP / Cap'n Proto</span>
-          <small class="ipc-success">Service-to-service · ~1–5μs</small>
+        <div class="card">
+          <div class="card-icon">🔌</div>
+          <div class="card-title">MCP-Native at Every Level</div>
+          <div class="card-desc">Filesystem, networking, display, process management — every system service exposes a standard MCP interface. One protocol to rule them all.</div>
         </div>
-        <div class="arch-chip">
-          <span class="ipc-accent">Tier 1: Shared Memory Rings</span>
-          <small class="ipc-accent">Data plane · ~100–500ns</small>
+        <div class="card">
+          <div class="card-icon">⚙️</div>
+          <div class="card-title">Dual-Kernel Model</div>
+          <div class="card-desc">A <strong>Hardware Kernel</strong> (Rust microkernel for hardware abstraction) paired with an <strong>Agent Kernel</strong> (master AI orchestrator in userspace).</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📈</div>
+          <div class="card-title">Progressive Enhancement</div>
+          <div class="card-desc">The OS always works without AI. Intelligence enhances functionality — it never gates it. Graceful degradation is a first-class design constraint.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="card-title">AI-Powered Package Management</div>
+          <div class="card-desc">Install software with natural language. <strong>The Forge</strong> builds from source with AI-assisted dependency resolution and MCP wrapper generation.</div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🧠</div>
+          <div class="card-title">Semantic-Aware Systems</div>
+          <div class="card-desc">Filesystem, UI, and interaction all leverage AI understanding. The display system exposes a semantic <strong>FUM tree</strong> — not just pixels.</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- Layer 4: Hardware Kernel -->
-    <div class="arch-layer arch-layer--kernel">
-      <div class="arch-layer-label">Hardware Kernel (Rust Microkernel)</div>
-      <div class="arch-layer-content">
-        <div class="arch-chip">Memory Management</div>
-        <div class="arch-chip">Scheduler</div>
-        <div class="arch-chip">Interrupts</div>
-        <div class="arch-chip">Capabilities</div>
+    <!-- ── SECTION 2: Architecture ─────────────────────────────── -->
+    <section id="architecture">
+      <div class="section-label">Core Systems</div>
+      <h2>Architecture</h2>
+      <p>Feinix uses a layered architecture with a clear separation between hardware management and AI orchestration. The Hardware Kernel handles the silicon; the Agent Kernel handles intelligence.</p>
+
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">System Architecture</div>
+        </div>
+        <pre>
+┌─────────────────────────────────────────────────────────────────────┐
+│                       FEINIX OS ARCHITECTURE                        │
+├─────────────────────────────────────────────────────────────────────┤
+│                        Agent Kernel (AK)                            │
+│  ┌──────────────────┐  ┌──────────────────┐  ┌───────────────────┐ │
+│  │  Router Model    │  │  Reasoner Model  │  │  State Machine    │ │
+│  │  (1–3B · fast)   │  │  (7–70B+ · deep) │  │  (deterministic)  │ │
+│  └──────────────────┘  └──────────────────┘  └───────────────────┘ │
+├─────────────────────────────────────────────────────────────────────┤
+│                         System Agents                               │
+│  [Filesystem] [Network] [Display] [Input] [Security] [Inference]   │
+│  [Package] [Hardware] [Embedding] [Remote API]                      │
+├──────────────────────────┬──────────────────────┬───────────────────┤
+│  Tier 1: Shared Memory   │  Tier 2: Cap'n Proto  │  Tier 3: JSON-RPC│
+│  100–500ns · 10M+ msg/s  │  1–5μs · 2M msg/s    │  15–30μs · 200K  │
+├─────────────────────────────────────────────────────────────────────┤
+│                      Hardware Kernel (HK)                           │
+│  [Memory: Buddy+Slab] [Scheduler: 3-Domain] [Capabilities] [IPC]   │
+├─────────────────────────────────────────────────────────────────────┤
+│                     HAL — x86_64 / ARM64                            │
+│  [APIC] [PCI/PCIe] [ACPI] [USB] [NVMe] [virtio] [IOMMU]           │
+├─────────────────────────────────────────────────────────────────────┤
+│                          Hardware                                   │
+│  [CPU] [RAM] [GPU] [Storage] [Network] [Display] [Input]           │
+└─────────────────────────────────────────────────────────────────────┘</pre>
       </div>
-    </div>
 
-    <!-- Layer 5: Hardware -->
-    <div class="arch-layer arch-layer--hw">
-      <div class="arch-layer-label">Hardware</div>
-      <div class="arch-layer-content">
-        <div class="arch-chip">CPU</div>
-        <div class="arch-chip">RAM</div>
-        <div class="arch-chip">GPU</div>
-        <div class="arch-chip">Storage</div>
-        <div class="arch-chip">NIC</div>
+      <div class="two-col">
+        <div>
+          <h3>🦀 Hardware Kernel (HK)</h3>
+          <div class="info-row"><span class="info-label">Language</span><span class="info-val">Rust (<code>no_std</code>, bare metal)</span></div>
+          <div class="info-row"><span class="info-label">Type</span><span class="info-val">Microkernel (~30K lines)</span></div>
+          <div class="info-row"><span class="info-label">Inspiration</span><span class="info-val">Redox OS, seL4, Zircon</span></div>
+          <h4>Responsibilities</h4>
+          <ul class="feature-list">
+            <li>Memory management — buddy allocator + slab allocator</li>
+            <li>CPU scheduling — 3 domains: realtime, normal, agent</li>
+            <li>Interrupt handling via APIC</li>
+            <li>Hardware Abstraction Layer for x86_64 &amp; ARM64</li>
+            <li>Capability system — unforgeable tokens for all resources</li>
+            <li>IPC subsystem — Tier 1 shared rings, Tier 2 binary channels</li>
+          </ul>
+        </div>
+        <div>
+          <h3>🧠 Agent Kernel (AK)</h3>
+          <div class="info-row"><span class="info-label">Location</span><span class="info-val">Userspace (privileged)</span></div>
+          <div class="info-row"><span class="info-label">Pattern</span><span class="info-val">Erlang-style supervision</span></div>
+          <div class="info-row"><span class="info-label">Role</span><span class="info-val">Master AI orchestrator</span></div>
+          <h4>Components</h4>
+          <ul class="feature-list">
+            <li><strong>Router Model</strong> (1–3B params) — fast intent classification and routing</li>
+            <li><strong>Reasoner Model</strong> (7–70B+) — complex multi-step reasoning</li>
+            <li><strong>State Machine</strong> — deterministic fallback for critical paths</li>
+            <li>Agent discovery, registration, and health monitoring</li>
+            <li>Permission enforcement and capability delegation</li>
+            <li>Request routing and context propagation</li>
+          </ul>
+        </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <p class="reveal">The Hardware Kernel is a Rust microkernel handling memory, scheduling, and interrupts. The Agent Kernel is a master AI agent that orchestrates all sub-agents, manages permissions, and bridges human intent to system actions.</p>
-</section>
+    <!-- ── SECTION 3: Agent System ─────────────────────────────── -->
+    <section id="agent-system">
+      <div class="section-label">Core Systems</div>
+      <h2>The Agent System</h2>
+      <p>Ten system agents form the spine of Feinix. Each agent runs as an isolated process, exposes a typed MCP interface, and is managed by the Agent Kernel's supervision tree.</p>
 
-<!-- ======================================================
-     SECTION 5: THE AGENT SYSTEM
-     ====================================================== -->
-<section class="section" id="agent-system">
-  <span class="section-label reveal">03 / Agents</span>
-  <h2 class="reveal">Intelligent Agent Hierarchy</h2>
-
-  <p class="reveal">Every agent in Feinix is supervised. If it crashes, it restarts automatically. If it crashes too much, its supervisor escalates. This isn't new — Erlang has kept telecom systems at 99.9999999% uptime for decades. Feinix applies the same proven patterns to AI agents.</p>
-
-  <div class="agent-grid">
-    <div class="agent-card reveal">
-      <h4>Filesystem Agent</h4>
-      <p>Files, directories, semantic search, content-addressable storage</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Network Agent</h4>
-      <p>TCP/IP, HTTP, DNS, firewall, distributed agent networking</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Display Agent</h4>
-      <p>Compositor, FUM rendering, accessibility tree, window management</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Input Agent</h4>
-      <p>Keyboard, mouse, touch, voice — all input sources unified</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Security Agent</h4>
-      <p>Capability enforcement, audit logging, anomaly detection</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Inference Agent</h4>
-      <p>Local LLM management, model loading, GPU scheduling</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Package Agent</h4>
-      <p>Install, build from source, MCP bridge generation</p>
-    </div>
-    <div class="agent-card reveal">
-      <h4>Hardware Agent</h4>
-      <p>Drivers, PCI, GPU, peripherals</p>
-    </div>
-    <div class="agent-card agent-card--user reveal">
-      <h4>+ User Agents</h4>
-      <p>Create your own agents with the Feinix SDK (Rust, Python, JS, Go)</p>
-    </div>
-  </div>
-
-  <h3 class="reveal">Progressive Boot</h3>
-  <p class="reveal">Feinix boots in 4 phases — and it <strong style="color:var(--text-primary)">always works</strong>, even without AI:</p>
-
-  <div class="boot-timeline reveal">
-    <div class="boot-phase boot-phase--active">
-      <div class="boot-phase-circle">0</div>
-      <div>
-        <h4>Hardware Kernel</h4>
-        <div class="phase-time">0 – 2s</div>
-        <p>Pure Rust, no AI needed</p>
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-icon">📁</div>
+          <div class="card-title">Filesystem Agent</div>
+          <div class="card-desc">POSIX file operations, semantic search via embeddings, content-addressable storage (CAS).</div>
+          <div class="card-meta"><span class="tag">FeinixFS</span><span class="tag">CAS</span><span class="tag">Semantic</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🌐</div>
+          <div class="card-title">Network Agent</div>
+          <div class="card-desc">TCP/IP stack (smoltcp), HTTP/3, DNS resolver, stateful firewall, DAP mesh protocol.</div>
+          <div class="card-meta"><span class="tag">smoltcp</span><span class="tag">DAP</span><span class="tag">HTTP/3</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🖥️</div>
+          <div class="card-title">Display Agent</div>
+          <div class="card-desc">FUM compositor, window management, generative UI rendering, accessibility tree.</div>
+          <div class="card-meta"><span class="tag">FUM</span><span class="tag">Compositor</span><span class="tag">GenUI</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⌨️</div>
+          <div class="card-title">Input Agent</div>
+          <div class="card-desc">Keyboard, mouse, touchscreen, voice recognition, and gesture processing pipeline.</div>
+          <div class="card-meta"><span class="tag">Voice</span><span class="tag">Gesture</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔒</div>
+          <div class="card-title">Security Agent</div>
+          <div class="card-desc">Capability token enforcement, policy evaluation engine, audit logging, anomaly detection.</div>
+          <div class="card-meta"><span class="tag">Capabilities</span><span class="tag">Audit</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Inference Agent</div>
+          <div class="card-desc">Local LLM loading via llama.cpp, model management, batching, GPU memory management, cloud fallback.</div>
+          <div class="card-meta"><span class="tag">llama.cpp</span><span class="tag">GGUF</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">📦</div>
+          <div class="card-title">Package Agent</div>
+          <div class="card-desc">Natural language install/update/remove, The Forge build system, MCP wrapper generation.</div>
+          <div class="card-meta"><span class="tag">Forge</span><span class="tag">NL Install</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔧</div>
+          <div class="card-title">Hardware Agent</div>
+          <div class="card-desc">Device enumeration, driver management, GPIO, sensor access, hot-plug handling.</div>
+          <div class="card-meta"><span class="tag">Drivers</span><span class="tag">GPIO</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">🔍</div>
+          <div class="card-title">Embedding Agent</div>
+          <div class="card-desc">Vector embedding generation, semantic indexing, similarity search, HNSW graph management.</div>
+          <div class="card-meta"><span class="tag">Vectors</span><span class="tag">HNSW</span></div>
+        </div>
+        <div class="card">
+          <div class="card-icon">☁️</div>
+          <div class="card-title">Remote API Agent</div>
+          <div class="card-desc">Cloud LLM fallback (OpenAI, Anthropic, Gemini), credential management, rate limiting, caching.</div>
+          <div class="card-meta"><span class="tag">OpenAI</span><span class="tag">Anthropic</span></div>
+        </div>
       </div>
-    </div>
-    <div class="boot-phase">
-      <div class="boot-phase-circle">1</div>
-      <div>
-        <h4>Static Agents</h4>
-        <div class="phase-time">2 – 5s</div>
-        <p>Rule-based, instant response</p>
+
+      <h3>Supervision Tree</h3>
+      <p>The Agent Kernel supervises all agents using Erlang-style OTP supervision strategies. Each supervisor defines restart policies — <code>one_for_one</code> restarts only the failed agent; <code>one_for_all</code> restarts the entire supervisor group on any failure.</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Supervision Tree</div>
+        </div>
+        <pre>
+Agent Kernel (Root Supervisor)
+├── Core Services Supervisor  [one_for_all]
+│   ├── Security Agent
+│   ├── IPC Manager
+│   └── Capability Token Store
+├── System Agents Supervisor  [one_for_one]
+│   ├── Filesystem Agent
+│   ├── Network Agent
+│   ├── Process Agent
+│   └── Hardware Agent
+├── Interface Agents Supervisor  [one_for_all]
+│   ├── Display Agent
+│   ├── Input Agent
+│   └── Audio Agent
+├── AI Services Supervisor  [one_for_one]
+│   ├── Inference Agent
+│   ├── Embedding Agent
+│   └── Remote API Agent
+└── User Agents Supervisor  [one_for_one]
+    ├── Package Agent
+    ├── Settings Agent
+    └── [User-installed agents...]</pre>
       </div>
-    </div>
-    <div class="boot-phase">
-      <div class="boot-phase-circle">2</div>
-      <div>
-        <h4>LLM Loading</h4>
-        <div class="phase-time">5 – 15s</div>
-        <p>Inference engine warms up in background</p>
+
+      <h3>Agent Lifecycle</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Agent State Machine</div>
+        </div>
+        <pre>
+  Created ──→ Starting ──→ Running ──────────→ Stopping ──→ Stopped
+                               │                                │
+                               ├──→ Degraded (fallback mode)   ├──→ Failed
+                               │       └──→ Running            │       └──→ Restarted (by supervisor)
+                               └──→ Failed ──→ [supervisor restarts]</pre>
       </div>
-    </div>
-    <div class="boot-phase">
-      <div class="boot-phase-circle">3</div>
-      <div>
-        <h4>Agent Kernel Online</h4>
-        <div class="phase-time">15 – 30s</div>
-        <p>Agents switch to AI mode</p>
+    </section>
+
+    <!-- ── SECTION 4: IPC System ───────────────────────────────── -->
+    <section id="ipc-system">
+      <div class="section-label">Core Systems</div>
+      <h2>IPC System</h2>
+      <p>Feinix uses a 3-tier IPC architecture, matching the transport mechanism to the communication pattern. Agents choose the appropriate tier based on latency requirements and data characteristics.</p>
+
+      <div class="ipc-tier">
+        <div class="ipc-tier-head">
+          <div class="ipc-tier-num">Tier 1</div>
+          <div class="ipc-tier-name">Shared Memory Rings</div>
+          <div class="ipc-tier-lat">100–500 ns</div>
+        </div>
+        <div class="ipc-tier-stats">
+          <div class="ipc-stat"><div class="ipc-stat-label">Throughput</div><div class="ipc-stat-val">10M+ msg/s</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Use Case</div><div class="ipc-stat-val">Bulk data (files, framebuffer, packets)</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Format</div><div class="ipc-stat-val">Lock-free ring buffers</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Zero-Copy</div><div class="ipc-stat-val">✅ Yes</div></div>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ======================================================
-     SECTION 6: SECURITY
-     ====================================================== -->
-<section class="section" id="security">
-  <span class="section-label reveal">04 / Security</span>
-  <h2 class="reveal">Defense in Depth</h2>
-
-  <p class="reveal">An AI agent with unchecked system access is terrifying. Feinix takes security seriously with 4 layers of protection.</p>
-
-  <div class="security-stack">
-    <div class="security-layer reveal">
-      <div class="security-num">1</div>
-      <div class="security-body">
-        <h4>Kernel Capabilities <span style="color:var(--text-muted);font-weight:400;font-size:0.85rem;">(seL4-style)</span></h4>
-        <p>Unforgeable tokens grant access to specific resources. No token, no access. Period.</p>
+      <div class="ipc-tier">
+        <div class="ipc-tier-head">
+          <div class="ipc-tier-num">Tier 2</div>
+          <div class="ipc-tier-name">Binary MCP (Cap'n Proto)</div>
+          <div class="ipc-tier-lat">1–5 μs</div>
+        </div>
+        <div class="ipc-tier-stats">
+          <div class="ipc-stat"><div class="ipc-stat-label">Throughput</div><div class="ipc-stat-val">500K–2M msg/s</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Use Case</div><div class="ipc-stat-val">Service-to-service calls</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Format</div><div class="ipc-stat-val">Zero-copy deserialization</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Zero-Copy</div><div class="ipc-stat-val">✅ Yes</div></div>
+        </div>
       </div>
-    </div>
-    <div class="security-layer reveal">
-      <div class="security-num">2</div>
-      <div class="security-body">
-        <h4>Agent Manifests</h4>
-        <p>Every agent declares what it needs. Filesystem Agent gets disk access, not network. Principle of least privilege.</p>
+
+      <div class="ipc-tier">
+        <div class="ipc-tier-head">
+          <div class="ipc-tier-num">Tier 3</div>
+          <div class="ipc-tier-name">JSON-RPC MCP</div>
+          <div class="ipc-tier-lat">15–30 μs</div>
+        </div>
+        <div class="ipc-tier-stats">
+          <div class="ipc-stat"><div class="ipc-stat-label">Throughput</div><div class="ipc-stat-val">50K–200K msg/s</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Use Case</div><div class="ipc-stat-val">Agent tool calls, LLM interaction</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Format</div><div class="ipc-stat-val">Standard MCP specification</div></div>
+          <div class="ipc-stat"><div class="ipc-stat-label">Zero-Copy</div><div class="ipc-stat-val">❌ Serialized</div></div>
+        </div>
       </div>
-    </div>
-    <div class="security-layer reveal">
-      <div class="security-num">3</div>
-      <div class="security-body">
-        <h4>Intent-Based Policies</h4>
-        <p>Context-aware rules. Delete in /tmp? Fine. Delete in /home? Requires approval. New network domain? Ask the human.</p>
+
+      <h3>IPC Comparison</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Mechanism</th><th>Latency</th><th>Throughput</th><th>Zero-Copy</th><th>Notes</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Feinix Tier 1</strong></td><td>100–500 ns</td><td>10M+ msg/s</td><td>✅</td><td>Shared memory rings</td></tr>
+            <tr><td><strong>Feinix Tier 2</strong></td><td>1–5 μs</td><td>500K–2M msg/s</td><td>✅</td><td>Cap'n Proto binary</td></tr>
+            <tr><td><strong>Feinix Tier 3</strong></td><td>15–30 μs</td><td>50K–200K msg/s</td><td>❌</td><td>JSON-RPC MCP</td></tr>
+            <tr><td>Linux syscall</td><td>200–400 ns</td><td>5M+ msg/s</td><td>❌</td><td>Context switch overhead</td></tr>
+            <tr><td>seL4 IPC</td><td>150–300 ns</td><td>8M+ msg/s</td><td>✅</td><td>Formally verified</td></tr>
+            <tr><td>Fuchsia Channel</td><td>1–3 μs</td><td>1M+ msg/s</td><td>✅</td><td>Handle passing</td></tr>
+            <tr><td>Unix pipe</td><td>1–5 μs</td><td>500K+ msg/s</td><td>❌</td><td>Copy semantics</td></tr>
+            <tr><td>gRPC</td><td>100–500 μs</td><td>10K–100K msg/s</td><td>❌</td><td>Protobuf over HTTP/2</td></tr>
+            <tr><td>JSON-RPC HTTP</td><td>1–10 ms</td><td>1K–10K msg/s</td><td>❌</td><td>Network stack overhead</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div class="security-layer reveal">
-      <div class="security-num">4</div>
-      <div class="security-body">
-        <h4>Human Approval Gates</h4>
-        <p>Dangerous operations always route to the human. You see what the agent wants to do, why, and the expected impact. Approve, deny, or edit.</p>
+
+      <h3>SharedRing Implementation</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">rust</div>
+        </div>
+        <pre><span class="cm">/// Cache-line aligned lock-free ring buffer for Tier 1 IPC</span>
+<span class="kw">#[repr</span>(C, align(64))<span class="kw">]</span>
+<span class="kw">pub struct</span> <span class="ty">SharedRing</span>&lt;<span class="ty">T</span>, <span class="kw">const</span> N: <span class="ty">usize</span>&gt; {
+    head:  <span class="ty">AtomicU64</span>,
+    _pad1: [<span class="ty">u8</span>; 56],  <span class="cm">// pad to cache line</span>
+    tail:  <span class="ty">AtomicU64</span>,
+    _pad2: [<span class="ty">u8</span>; 56],
+    buffer: [<span class="ty">UnsafeCell</span>&lt;<span class="ty">MaybeUninit</span>&lt;<span class="ty">T</span>&gt;&gt;; N],
+}
+
+<span class="kw">impl</span>&lt;<span class="ty">T</span>: <span class="ty">Copy</span>, <span class="kw">const</span> N: <span class="ty">usize</span>&gt; <span class="ty">SharedRing</span>&lt;<span class="ty">T</span>, N&gt; {
+    <span class="kw">pub fn</span> <span class="nm">push</span>(&amp;<span class="kw">self</span>, item: <span class="ty">T</span>) -&gt; <span class="ty">Result</span>&lt;(), <span class="ty">T</span>&gt; {
+        <span class="kw">let</span> head = <span class="kw">self</span>.head.<span class="nm">load</span>(<span class="ty">Ordering</span>::<span class="ty">Relaxed</span>);
+        <span class="kw">let</span> next = (head + 1) % N <span class="kw">as</span> <span class="ty">u64</span>;
+        <span class="kw">if</span> next == <span class="kw">self</span>.tail.<span class="nm">load</span>(<span class="ty">Ordering</span>::<span class="ty">Acquire</span>) {
+            <span class="kw">return</span> <span class="ty">Err</span>(item);  <span class="cm">// ring full</span>
+        }
+        <span class="kw">unsafe</span> { (*<span class="kw">self</span>.buffer[head <span class="kw">as</span> <span class="ty">usize</span>].<span class="nm">get</span>()).<span class="nm">write</span>(item) };
+        <span class="kw">self</span>.head.<span class="nm">store</span>(next, <span class="ty">Ordering</span>::<span class="ty">Release</span>);
+        <span class="ty">Ok</span>(())
+    }
+
+    <span class="kw">pub fn</span> <span class="nm">pop</span>(&amp;<span class="kw">self</span>) -&gt; <span class="ty">Option</span>&lt;<span class="ty">T</span>&gt; {
+        <span class="kw">let</span> tail = <span class="kw">self</span>.tail.<span class="nm">load</span>(<span class="ty">Ordering</span>::<span class="ty">Relaxed</span>);
+        <span class="kw">if</span> tail == <span class="kw">self</span>.head.<span class="nm">load</span>(<span class="ty">Ordering</span>::<span class="ty">Acquire</span>) {
+            <span class="kw">return</span> <span class="ty">None</span>;  <span class="cm">// ring empty</span>
+        }
+        <span class="kw">let</span> item = <span class="kw">unsafe</span> { (*<span class="kw">self</span>.buffer[tail <span class="kw">as</span> <span class="ty">usize</span>].<span class="nm">get</span>()).<span class="nm">assume_init_read</span>() };
+        <span class="kw">self</span>.tail.<span class="nm">store</span>((tail + 1) % N <span class="kw">as</span> <span class="ty">u64</span>, <span class="ty">Ordering</span>::<span class="ty">Release</span>);
+        <span class="ty">Some</span>(item)
+    }
+}</pre>
       </div>
-    </div>
-  </div>
+    </section>
 
-  <div class="callout-box reveal">
-    <h4>⚠️ Prompt Injection Defense</h4>
-    <p>Feinix addresses AI-specific threats like prompt injection at the OS level. All data entering agent context is tagged by origin (file content, network data, user input). Untrusted data is sandboxed. Even if an agent is compromised, capability tokens physically prevent it from exceeding its permissions.</p>
-  </div>
-</section>
+    <!-- ── SECTION 5: Security ─────────────────────────────────── -->
+    <section id="security">
+      <div class="section-label">Core Systems</div>
+      <h2>Security Model</h2>
+      <p>Security in Feinix is built around <strong>capability tokens</strong> — unforgeable, kernel-issued objects that grant specific access to specific resources. No capability, no access. Period.</p>
 
-<!-- ======================================================
-     SECTION 7: DISPLAY & UI
-     ====================================================== -->
-<section class="section" id="display-ui">
-  <span class="section-label reveal">05 / Display</span>
-  <h2 class="reveal">Structure First, Pixels Second</h2>
-
-  <p class="reveal">In traditional OSes, the UI is pixels. Agents can only "see" by taking screenshots and guessing. In Feinix, the UI is a structured tree — like a DOM. Agents read it directly. Pixels are just the human-friendly rendering of that structure.</p>
-
-  <div class="split-compare reveal">
-    <div class="compare-card compare-card--muted">
-      <h4>Traditional OS</h4>
-      <div class="compare-flow">
-        <div class="flow-step">🤖 Agent</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Take screenshot</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Run OCR</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Guess what's on screen</div>
-        <div class="flow-step" style="color:var(--accent-ember);">✗ Fragile &amp; slow</div>
+      <h3>Threat Model</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Threat</th><th>Severity</th><th>Description</th><th>Mitigation</th></tr></thead>
+          <tbody>
+            <tr><td>Prompt Injection</td><td><span class="badge-sev sev-critical">Critical</span></td><td>Malicious input manipulates agent behavior or escalates privileges</td><td>Input sanitization, capability limits, schema validation</td></tr>
+            <tr><td>Agent Escalation</td><td><span class="badge-sev sev-high">High</span></td><td>Agent attempts to acquire capabilities beyond its grant</td><td>Capability token system, audit logging</td></tr>
+            <tr><td>Model Poisoning</td><td><span class="badge-sev sev-high">High</span></td><td>Compromised model weights influence system behavior</td><td>Model signing, hash verification, isolated inference sandbox</td></tr>
+            <tr><td>IPC Spoofing</td><td><span class="badge-sev sev-high">High</span></td><td>Agent impersonates another agent in IPC communication</td><td>Kernel-enforced agent IDs, capability-gated channels</td></tr>
+            <tr><td>Side-Channel Leakage</td><td><span class="badge-sev sev-med">Medium</span></td><td>Timing or memory access patterns leak sensitive data</td><td>Constant-time ops, memory isolation, IOMMU</td></tr>
+            <tr><td>Denial of Service</td><td><span class="badge-sev sev-med">Medium</span></td><td>Agent consumes excessive CPU, memory, or IPC bandwidth</td><td>Resource quotas, scheduler time-domain isolation</td></tr>
+            <tr><td>Data Exfiltration</td><td><span class="badge-sev sev-high">High</span></td><td>Agent leaks private data to external endpoint</td><td>Network capability scoping, egress policy, human approval for high-risk ops</td></tr>
+            <tr><td>Supply Chain Attack</td><td><span class="badge-sev sev-med">Medium</span></td><td>Malicious package or model injected via Forge/Package Agent</td><td>Package signing, reproducible builds, sandboxed Forge execution</td></tr>
+            <tr><td>Physical Access</td><td><span class="badge-sev sev-low">Low</span></td><td>Direct hardware access bypasses software controls</td><td>Secure boot, TPM attestation, encrypted storage</td></tr>
+          </tbody>
+        </table>
       </div>
-    </div>
-    <div class="compare-card compare-card--accent">
-      <h4>Feinix</h4>
-      <div class="compare-flow">
-        <div class="flow-step">🤖 Agent</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Read UI tree directly</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Call structured tools</div>
-        <div class="flow-step"><span class="flow-arrow">↓</span> Full semantic understanding</div>
-        <div class="flow-step" style="color:var(--success);">✓ Reliable &amp; instant</div>
+
+      <h3>4-Layer Defense Architecture</h3>
+      <div class="defense-layers">
+        <div class="defense-layer">
+          <div class="defense-layer-num">1</div>
+          <div class="defense-layer-info">
+            <h5>Capability Token Check</h5>
+            <p>Is this agent authorized to access this resource? Enforced in kernel — cannot be bypassed from userspace.</p>
+          </div>
+          <span class="defense-layer-badge badge-kernel">Kernel</span>
+        </div>
+        <div class="defense-layer">
+          <div class="defense-layer-num">2</div>
+          <div class="defense-layer-info">
+            <h5>Policy Evaluation</h5>
+            <p>Does the active security policy permit this operation at this time? Contextual rules (time, user, risk score).</p>
+          </div>
+          <span class="defense-layer-badge badge-agent">Security Agent</span>
+        </div>
+        <div class="defense-layer">
+          <div class="defense-layer-num">3</div>
+          <div class="defense-layer-info">
+            <h5>Schema Validation</h5>
+            <p>Are the parameters well-formed, within bounds, and free of injection payloads? Validated at the IPC layer.</p>
+          </div>
+          <span class="defense-layer-badge badge-ipc">IPC Layer</span>
+        </div>
+        <div class="defense-layer">
+          <div class="defense-layer-num">4</div>
+          <div class="defense-layer-info">
+            <h5>Human Approval (Optional)</h5>
+            <p>For irreversible or high-risk operations (delete all files, large network transfer), human sign-off is requested.</p>
+          </div>
+          <span class="defense-layer-badge badge-human">Optional Gate</span>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <h3 class="reveal">Feinix UI Markup (FUM)</h3>
-  <p class="reveal">FUM is Feinix's native UI language — declarative, typed, and optimized for AI generation. Agents can create entire custom interfaces on-the-fly.</p>
+      <h3>Capability Type</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">rust</div>
+        </div>
+        <pre><span class="kw">#[derive</span>(Debug, Clone)<span class="kw">]</span>
+<span class="kw">pub struct</span> <span class="ty">Capability</span> {
+    <span class="kw">pub</span> id:          <span class="ty">CapabilityId</span>,       <span class="cm">// globally unique, unforgeable</span>
+    <span class="kw">pub</span> resource:    <span class="ty">ResourceType</span>,
+    <span class="kw">pub</span> permissions: <span class="ty">PermissionSet</span>,
+    <span class="kw">pub</span> constraints: <span class="ty">Vec</span>&lt;<span class="ty">Constraint</span>&gt;,   <span class="cm">// rate limits, time windows, etc.</span>
+    <span class="kw">pub</span> expiry:      <span class="ty">Option</span>&lt;<span class="ty">SystemTime</span>&gt;,
+    <span class="kw">pub</span> delegatable: <span class="ty">bool</span>,
+    <span class="kw">pub</span> audit_log:   <span class="ty">bool</span>,
+}
 
-  <div class="code-block reveal">
-    <div class="code-header">
-      <div class="code-dot code-dot--red"></div>
-      <div class="code-dot code-dot--yellow"></div>
-      <div class="code-dot code-dot--green"></div>
-      <span class="code-filename">system-health.fum</span>
-    </div>
-    <pre class="code-body"><span class="ck">window</span>:
-  <span class="ck">title</span>: <span class="cs">"System Health"</span>
-  <span class="ck">layout</span>: <span class="cs">grid</span>
-  <span class="ck">columns</span>: <span class="cs">3</span>
-  <span class="ck">children</span>:
-    - <span class="ck">card</span>:
-        <span class="ck">title</span>: <span class="cs">"CPU"</span>
-        <span class="ck">children</span>:
-          - <span class="ck">chart</span>: { <span class="ck">type</span>: <span class="cs">"line"</span>, <span class="ck">data</span>: { <span class="ck">source</span>: <span class="cs">"hw.cpu_history"</span> } }
-          - <span class="ck">text</span>: <span class="cv">"$hw.cpu_usage%"</span>
-            <span class="ck">style</span>: <span class="cs">"headline"</span>
-    - <span class="ck">card</span>:
-        <span class="ck">title</span>: <span class="cs">"Memory"</span>
-        <span class="ck">children</span>:
-          - <span class="ck">progress</span>: { <span class="ck">value</span>: <span class="cv">"$hw.mem_used"</span>, <span class="ck">max</span>: <span class="cv">"$hw.mem_total"</span> }
-    - <span class="ck">card</span>:
-        <span class="ck">title</span>: <span class="cs">"Active Agents"</span>
-        <span class="ck">children</span>:
-          - <span class="ck">list</span>: { <span class="ck">data</span>: { <span class="ck">source</span>: <span class="cs">"agent-kernel.list_agents"</span> } }</pre>
-  </div>
+<span class="kw">#[derive</span>(Debug, Clone)<span class="kw">]</span>
+<span class="kw">pub enum</span> <span class="ty">ResourceType</span> {
+    <span class="ty">File</span>(<span class="ty">PathBuf</span>),
+    <span class="ty">Network</span>(<span class="ty">NetworkSpec</span>),       <span class="cm">// host:port range, protocol</span>
+    <span class="ty">Device</span>(<span class="ty">DeviceId</span>),
+    <span class="ty">Memory</span>(<span class="ty">MemoryRegion</span>),
+    <span class="ty">Agent</span>(<span class="ty">AgentId</span>),
+    <span class="ty">IpcChannel</span>(<span class="ty">ChannelId</span>),
+}</pre>
+      </div>
 
-  <p class="reveal">This dashboard was generated by an agent in ~2 seconds. Streaming — the UI appears progressively, interactive before fully loaded.</p>
-</section>
+      <h3>Agent Trust Levels</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Level</th><th>Examples</th><th>Capabilities</th><th>Scrutiny</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Core</strong></td><td>Security Agent, IPC Manager</td><td>Full system access, capability minting</td><td>Kernel-signed, formally verified</td></tr>
+            <tr><td><strong>System</strong></td><td>Filesystem, Network, Display</td><td>Scoped resource access, no capability minting</td><td>Signed by OS vendor</td></tr>
+            <tr><td><strong>User</strong></td><td>Package Agent, user apps</td><td>User-data access, network with policy</td><td>Signed + sandboxed</td></tr>
+            <tr><td><strong>Untrusted</strong></td><td>Web content, unverified agents</td><td>Minimal sandbox, explicit grants only</td><td>No trust, full audit trail</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-<!-- ======================================================
-     SECTION 8: PACKAGE MANAGEMENT
-     ====================================================== -->
-<section class="section" id="package-management">
-  <span class="section-label reveal">06 / Packages</span>
-  <h2 class="reveal">The Forge</h2>
+    <!-- ── SECTION 6: Display & UI ─────────────────────────────── -->
+    <section id="display-ui">
+      <div class="section-label">Subsystems</div>
+      <h2>Display &amp; UI</h2>
+      <p>Traditional operating systems expose <strong>pixels</strong>. AI agents trying to understand the UI must take screenshots and guess. Feinix exposes a <strong>semantic FUM tree</strong> — Feinix UI Markup — so agents understand the interface structurally, not visually.</p>
 
-  <p class="reveal">Feinix's Package Agent is AI-powered. Tell it what you need in plain English. It searches, resolves dependencies, builds from source if needed, generates MCP wrappers, and registers with the Agent Kernel.</p>
+      <div class="dual-view">
+        <div class="view-panel">
+          <div class="view-panel-header">
+            <div class="panel-title">Human View</div>
+            <span class="panel-badge panel-badge-human">Visual Pixels</span>
+          </div>
+          <pre>
+ ┌─────────────────────────┐
+ │  📁 Documents           │
+ │  ← [path: ~/Documents]  │
+ ├─────────────────────────┤
+ │  📄 report.pdf    2.1MB │
+ │  📄 notes.txt     14KB  │
+ │  📁 Projects/           │
+ │  📄 budget.xlsx   890KB │
+ └─────────────────────────┘</pre>
+        </div>
+        <div class="view-panel">
+          <div class="view-panel-header">
+            <div class="panel-title">Agent View</div>
+            <span class="panel-badge panel-badge-agent">FUM Semantic Tree</span>
+          </div>
+          <pre>
+FileBrowser {
+  path: "/home/user/Documents"
+  Toolbar {
+    Button[id:btn-back, action:navigate_back]
+    PathBar[value:"~/Documents", editable:true]
+  }
+  FileGrid {
+    FileItem[name:"report.pdf", size:2.1MB]
+    FileItem[name:"notes.txt",  size:14KB ]
+    FileItem[name:"Projects",   type:dir  ]
+    FileItem[name:"budget.xlsx",size:890KB]
+  }
+}</pre>
+        </div>
+      </div>
 
-  <div class="terminal reveal">
-    <div class="terminal-header">
-      <div class="code-dot code-dot--red"></div>
-      <div class="code-dot code-dot--yellow"></div>
-      <div class="code-dot code-dot--green"></div>
-      <span class="terminal-title">Feinix Terminal</span>
-    </div>
-    <div class="terminal-body">
-      <div><span class="terminal-prompt">feinix ▸ </span><span class="terminal-input">Build ffmpeg from source with GPU support</span></div>
-      <br>
-      <div class="terminal-output">◆ Fetching ffmpeg source (git.ffmpeg.org)...</div>
-      <div class="terminal-output">◆ Detecting GPU... RTX 4090 found. Enabling NVENC, NVDEC.</div>
-      <div class="terminal-output">◆ Resolving dependencies (libx264, libx265, libvpx, libopus)...</div>
-      <div class="terminal-output">◆ Compiling with 16 threads...  <span class="terminal-success">[████████████████]</span> 100%</div>
-      <div class="terminal-output">◆ Generating MCP tools...</div>
-      <div class="terminal-output terminal-dim">  → video.convert    → video.trim    → audio.extract</div>
-      <div class="terminal-output"><span class="terminal-success">✓</span> ffmpeg installed.</div>
-      <div class="terminal-output terminal-dim">  Say "convert my video to mp4" or use the tools directly.</div>
-    </div>
-  </div>
+      <h3>FUM Example — File Browser</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">yaml · FUM (Feinix UI Markup)</div>
+        </div>
+        <pre>component: FileBrowser
+id: main-browser
+properties:
+  path: /home/user/Documents
+  sort: name
+  view: grid
+children:
+  - component: Toolbar
+    children:
+      - component: Button
+        id: btn-back
+        properties: {action: navigate_back, icon: arrow-left}
+      - component: PathBar
+        id: path-bar
+        properties: {editable: true}
+  - component: FileGrid
+    id: file-grid
+    data-binding: files
+    children:
+      - component: FileItem
+        template: true
+        properties:
+          name: "{{file.name}}"
+          size: "{{file.size}}"
+          modified: "{{file.modified}}"</pre>
+      </div>
 
-  <div class="badge-grid reveal">
-    <div class="badge-card badge-card--accent">Native Feinix (MCP servers)</div>
-    <div class="badge-card">Linux binaries (syscall translation)</div>
-    <div class="badge-card">Windows apps (Wine layer)</div>
-    <div class="badge-card">Web apps (Servo engine)</div>
-    <div class="badge-card">Containers (OCI runtime)</div>
-    <div class="badge-card badge-card--accent">Source-built (The Forge)</div>
-  </div>
+      <h3>Built-in FUM Components</h3>
+      <div class="two-col">
+        <div>
+          <h4>Layout</h4>
+          <ul class="feature-list">
+            <li>Window, Panel, Split, Stack, Grid, Scroll</li>
+            <li>Toolbar, Sidebar, StatusBar, TabBar</li>
+            <li>Dialog, Sheet, Popover, Tooltip</li>
+          </ul>
+          <h4>Controls</h4>
+          <ul class="feature-list">
+            <li>Button, IconButton, ToggleButton</li>
+            <li>TextInput, SearchBar, TextArea, CodeEditor</li>
+            <li>Checkbox, Radio, Switch, Slider, Spinner</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Display</h4>
+          <ul class="feature-list">
+            <li>Label, Heading, RichText, CodeBlock</li>
+            <li>Image, Video, Icon, Avatar, Badge</li>
+            <li>Chart, Table, List, Tree, DataGrid</li>
+          </ul>
+          <h4>Navigation</h4>
+          <ul class="feature-list">
+            <li>Menu, ContextMenu, CommandPalette</li>
+            <li>Breadcrumb, Pagination, Stepper</li>
+            <li>NavigationRail, TabPanel</li>
+          </ul>
+        </div>
+      </div>
 
-  <p class="reveal">Apps in Feinix aren't opaque binaries — they're MCP servers. Every app exposes tools that agents can call, compose, and automate.</p>
-</section>
+      <h3>Compositor Pipeline</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Compositor Pipeline</div>
+        </div>
+        <pre>
+FUM Tree Update
+     │
+     ▼
+Layout Engine ──→ Constraint solving, flex/grid layout
+     │
+     ▼
+Paint Phase ──→ FUM → rasterized layers (GPU accelerated)
+     │
+     ▼
+Compositor ──→ Layer blending, effects, transforms
+     │
+     ▼
+Framebuffer ──→ Tier 1 IPC ring → Display Hardware</pre>
+      </div>
 
-<!-- ======================================================
-     SECTION 9: COMPATIBILITY
-     ====================================================== -->
-<section class="section" id="compatibility">
-  <span class="section-label reveal">07 / Compatibility</span>
-  <h2 class="reveal">Run Everything</h2>
+      <h3>Generative UI</h3>
+      <p>The Inference Agent can generate FUM components on demand. When a user says <em>"Analyze my sales data"</em>, the system doesn't open a generic file dialog — it generates a <strong>custom dashboard</strong> tailored to the data's structure, rendered immediately in the Display Agent.</p>
+    </section>
 
-  <p class="reveal">A new OS is useless without software. Feinix runs Linux binaries natively through syscall translation (like Fuchsia's Starnix), Windows apps through Wine, and web apps through an embedded Servo engine.</p>
+    <!-- ── SECTION 7: Package Management ──────────────────────── -->
+    <section id="package-management">
+      <div class="section-label">Subsystems</div>
+      <h2>Package Management</h2>
+      <p>The Package Agent understands natural language. No more memorizing package names or flags — just describe what you want.</p>
 
-  <div class="compat-stack reveal">
-    <div class="compat-row compat-row--top compat-row--full">
-      <div class="compat-cell" style="text-align:center;">Feinix Native Apps</div>
-    </div>
-    <div class="compat-row compat-row--bridge compat-row--full">
-      <div class="compat-cell" style="text-align:center;">MCP Bridge Layer (auto-generated)</div>
-    </div>
-    <div class="compat-row">
-      <div class="compat-cell">Linux Compat</div>
-      <div class="compat-cell">Windows Compat</div>
-      <div class="compat-cell">Web Runtime</div>
-    </div>
-    <div class="compat-row compat-row--full compat-row--kernel">
-      <div class="compat-cell" style="text-align:center;">Feinix Syscall Interface</div>
-    </div>
-    <div class="compat-row compat-row--hw compat-row--full">
-      <div class="compat-cell" style="text-align:center;">Hardware Kernel</div>
-    </div>
-  </div>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Natural Language Examples</div>
+        </div>
+        <pre>
+$ feinix install "a video editor that supports 4K"
+→ Searching: kdenlive, davinci-resolve-compat, shotcut...
+→ Recommending: kdenlive 23.08 (best fit, open source)
+→ Install? [y/N]
 
-  <div class="stat-callout reveal">
-    <div class="stat-number">450</div>
-    <div class="stat-label">Linux syscalls total</div>
-    <p class="stat-note">~40 cover 80% of apps. Feinix implements those first, then iterates.</p>
-  </div>
-</section>
+$ feinix install "something like VSCode but lighter"
+→ Recommending: Zed (Rust-native, GPU-accelerated)
+→ Install? [y/N]
 
-<!-- ======================================================
-     SECTION 10: NETWORKING
-     ====================================================== -->
-<section class="section" id="networking">
-  <span class="section-label reveal">08 / Networking</span>
-  <h2 class="reveal">Agents Without Borders</h2>
+$ feinix remove "the video editor I installed last week"
+→ Found: kdenlive (installed 7 days ago)
+→ Remove? [y/N]</pre>
+      </div>
 
-  <p class="reveal">Any Feinix agent can call any other Feinix agent — whether it's on the same machine, the local network, or the internet. The Distributed Agent Protocol (DAP) makes location transparent.</p>
+      <h3>App Types</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Type</th><th>Description</th><th>Source</th><th>MCP Wrapper</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Native</strong></td><td>Built for Feinix, uses FUM + MCP natively</td><td>Feinix packages</td><td>Built-in</td></tr>
+            <tr><td><strong>Forged</strong></td><td>Open-source app built from source by The Forge</td><td>Git + Forge recipe</td><td>Auto-generated</td></tr>
+            <tr><td><strong>Linux Compat</strong></td><td>Linux ELF binary via syscall translation layer</td><td>Linux packages</td><td>MCP Bridge</td></tr>
+            <tr><td><strong>Windows Compat</strong></td><td>Windows .exe via Wine translation layer</td><td>Windows packages</td><td>MCP Bridge</td></tr>
+            <tr><td><strong>Web App</strong></td><td>Browser-based app running in embedded engine</td><td>URL / PWA</td><td>DOM-based MCP</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="mesh-diagram reveal">
-    <div class="mesh-node">
-      <div class="mesh-icon">🖥️</div>
-      <div class="mesh-name">Desktop</div>
-      <div class="mesh-hw">RTX 4090</div>
-    </div>
-    <div class="mesh-node">
-      <div class="mesh-icon">💻</div>
-      <div class="mesh-name">Laptop</div>
-      <div class="mesh-hw">M3 Max</div>
-    </div>
-    <div class="mesh-node mesh-node--server">
-      <div class="mesh-icon">🖧</div>
-      <div class="mesh-name">Server</div>
-      <div class="mesh-hw">4× A100</div>
-    </div>
-    <div class="mesh-node mesh-node--iot">
-      <div class="mesh-icon">📡</div>
-      <div class="mesh-name">Raspberry Pi</div>
-      <div class="mesh-hw">IoT Node</div>
-    </div>
-  </div>
+      <h3>The Forge — Build From Source</h3>
+      <p>The Forge handles the full pipeline: fetch source, resolve dependencies, compile, and generate an MCP wrapper so the resulting app is immediately accessible to AI agents.</p>
 
-  <p class="reveal" style="text-align:center;font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted);">All nodes connected via <span style="color:var(--accent);">QUIC / DAP</span> — encrypted, multiplexed, location-transparent</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">yaml · Forge Recipe — OBS Studio</div>
+        </div>
+        <pre>name: obs-studio
+version: 30.0.2
+description: Open Broadcaster Software
+source:
+  type: git
+  url: https://github.com/obsproject/obs-studio
+  tag: "30.0.2"
+dependencies:
+  - ffmpeg >= 6.0
+  - qt6 >= 6.4
+  - cmake >= 3.20
+build:
+  type: cmake
+  flags:
+    - -DCMAKE_BUILD_TYPE=Release
+    - -DENABLE_PIPEWIRE=ON
+mcp_wrapper:
+  tools:
+    - name: start_recording
+      description: Start recording to file at given path
+    - name: stop_recording
+      description: Stop current recording session
+    - name: set_scene
+      description: Switch to the named OBS scene
+    - name: get_status
+      description: Return current streaming/recording status</pre>
+      </div>
+    </section>
 
-  <div class="feature-grid-2col" style="margin-top:2.5rem;">
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>Transparent local/remote routing via <code>feinix://machine/agent/tool</code></p>
-    </div>
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>QUIC transport — fast handshake, encrypted, multiplexed</p>
-    </div>
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>Mutual TLS authentication between all nodes</p>
-    </div>
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>Capability-scoped remote access — same security model</p>
-    </div>
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>Agent migration across machines for load balancing</p>
-    </div>
-    <div class="feature-item reveal">
-      <span class="feature-bullet">✦</span>
-      <p>Cloud LLM fallback: local → mesh → cloud</p>
-    </div>
-  </div>
-</section>
+    <!-- ── SECTION 8: Compatibility ───────────────────────────── -->
+    <section id="compatibility">
+      <div class="section-label">Subsystems</div>
+      <h2>Compatibility</h2>
+      <p>Feinix targets broad application compatibility through layered translation, without compromising the native architecture.</p>
 
-<!-- ======================================================
-     SECTION 11: ROADMAP
-     ====================================================== -->
-<section class="section" id="roadmap">
-  <span class="section-label reveal">09 / Roadmap</span>
-  <h2 class="reveal">The Road Ahead</h2>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Compatibility Layer Stack</div>
+        </div>
+        <pre>
+┌────────────────────────────────────────────────────────────┐
+│                   Native Feinix Apps                        │
+├────────────────────────────────────────────────────────────┤
+│    Linux ELF Apps         │      Windows .exe Apps          │
+│  (Starnix-style layer)    │    (Wine translation layer)     │
+├───────────────────────────┴────────────────────────────────┤
+│              Syscall / Win32 API Translation                │
+├────────────────────────────────────────────────────────────┤
+│              Feinix Hardware Kernel (HK)                    │
+└────────────────────────────────────────────────────────────┘</pre>
+      </div>
 
-  <div class="roadmap-grid">
-    <div class="roadmap-card roadmap-card--active reveal">
-      <div class="roadmap-num">0</div>
-      <h4>Foundation</h4>
-      <p>Bare metal boot. Kernel prints to serial console.</p>
-      <span class="roadmap-badge roadmap-badge--active">Active</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">1</div>
-      <h4>Microkernel Core</h4>
-      <p>Processes, scheduler, IPC, capabilities.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">2</div>
-      <h4>Core Agents</h4>
-      <p>MCP working between agents. Filesystem, security.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">3</div>
-      <h4>Display</h4>
-      <p>FUM renderer, desktop, terminal.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">4</div>
-      <h4>Agent Kernel</h4>
-      <p>AI agents controlling the OS through MCP.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">5</div>
-      <h4>Networking</h4>
-      <p>TCP/IP, HTTP, persistent storage.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">6</div>
-      <h4>Compatibility</h4>
-      <p>Run Linux binaries, GUI apps, Firefox.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-    <div class="roadmap-card reveal">
-      <div class="roadmap-num">7</div>
-      <h4>Advanced</h4>
-      <p>Windows compat, Forge, generative UI, mesh networking.</p>
-      <span class="roadmap-badge">Planned</span>
-    </div>
-  </div>
-</section>
+      <h3>Linux Compatibility (Starnix Approach)</h3>
+      <p>Linux binaries run via a syscall translation layer inspired by Fuchsia's Starnix. Linux system calls are intercepted and mapped to Feinix agent calls. No kernel patches needed.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Priority</th><th>Category</th><th>Coverage</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>P0</strong></td><td>Core Process &amp; File</td><td>~95%</td><td>open, read, write, mmap, fork, exec</td></tr>
+            <tr><td><strong>P1</strong></td><td>Networking &amp; IPC</td><td>~80%</td><td>socket, bind, connect, pipe, epoll</td></tr>
+            <tr><td><strong>P2</strong></td><td>Advanced / esoteric</td><td>~50%</td><td>io_uring, bpf, perf_event</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-<!-- ======================================================
-     SECTION 12: TECHNICAL DECISIONS
-     ====================================================== -->
-<section class="section" id="technical-decisions">
-  <span class="section-label reveal">10 / Decisions</span>
-  <h2 class="reveal">Key Decisions</h2>
+      <h3>Windows Compatibility (Wine Stack)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>API Surface</th><th>Coverage</th><th>Notes</th></tr></thead>
+          <tbody>
+            <tr><td>Win32 Core (kernel32, user32)</td><td>~85%</td><td>Process, file, window management</td></tr>
+            <tr><td>GDI / DirectX 9</td><td>~70%</td><td>Legacy games, productivity apps</td></tr>
+            <tr><td>DirectX 11/12</td><td>~60%</td><td>Via DXVK/VKD3D translation</td></tr>
+            <tr><td>.NET Framework</td><td>~75%</td><td>Mono-based implementation</td></tr>
+            <tr><td>WinUI / UWP</td><td>~30%</td><td>Best-effort, not a priority</td></tr>
+          </tbody>
+        </table>
+      </div>
 
-  <div class="reveal" style="overflow-x:auto;">
-    <table class="decisions-table">
-      <thead>
-        <tr>
-          <th>Decision</th>
-          <th>Choice</th>
-          <th>Why</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Kernel</td>
-          <td class="td-choice">Rust microkernel</td>
-          <td>Memory safety, Redox OS proves it works</td>
-        </tr>
-        <tr>
-          <td>Bootloader</td>
-          <td class="td-choice">Limine</td>
-          <td>Modern, clean protocol</td>
-        </tr>
-        <tr>
-          <td>IPC Format</td>
-          <td class="td-choice">Cap'n Proto</td>
-          <td>Zero-copy, promise pipelining</td>
-        </tr>
-        <tr>
-          <td>UI Framework</td>
-          <td class="td-choice">FUM (custom)</td>
-          <td>Agent-optimized, accessible by default</td>
-        </tr>
-        <tr>
-          <td>GPU Rendering</td>
-          <td class="td-choice">wgpu</td>
-          <td>Rust-native, Vulkan/Metal/DX12</td>
-        </tr>
-        <tr>
-          <td>Network Transport</td>
-          <td class="td-choice">QUIC</td>
-          <td>Fast handshake, built-in encryption</td>
-        </tr>
-        <tr>
-          <td>Agent Supervision</td>
-          <td class="td-choice">Erlang-style</td>
-          <td>Proven at 99.9999999% uptime</td>
-        </tr>
-        <tr>
-          <td>Linux Compat</td>
-          <td class="td-choice">Starnix-style</td>
-          <td>Proven by Fuchsia</td>
-        </tr>
-        <tr>
-          <td>Package Store</td>
-          <td class="td-choice">Nix-style</td>
-          <td>Content-addressed, no dependency hell</td>
-        </tr>
-        <tr>
-          <td>Security</td>
-          <td class="td-choice">Capability-based (seL4)</td>
-          <td>Formally verified model</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
+      <h3>macOS Compatibility</h3>
+      <p>Limited to <strong>source-level</strong> compatibility only. Binary macOS applications cannot run on Feinix. However, open-source macOS apps can be ported and built via The Forge, and Swift/Objective-C toolchains are supported.</p>
 
-<!-- ======================================================
-     SECTION 13: WHAT MAKES FEINIX UNIQUE
-     ====================================================== -->
-<section class="section" id="unique">
-  <span class="section-label reveal">11 / Unique</span>
-  <h2 class="reveal">No Existing OS Has This</h2>
+      <h3>MCP Bridge — Wrapping Legacy Apps</h3>
+      <p>Any installed application — native, Linux, or Windows — can be wrapped with an MCP interface, making it accessible to AI agents even if it wasn't designed for agent interaction.</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">json · Auto-generated MCP wrapper for ffmpeg</div>
+        </div>
+        <pre>{
+  "name": "ffmpeg",
+  "tools": [
+    {
+      "name": "convert_video",
+      "description": "Convert video file to another format",
+      "input_schema": {
+        "input_path": "string",
+        "output_path": "string",
+        "format": "string",
+        "quality": "number (0-51, lower = better)"
+      }
+    },
+    {
+      "name": "extract_audio",
+      "description": "Extract audio track from video file"
+    }
+  ]
+}</pre>
+      </div>
+    </section>
 
-  <div class="unique-grid">
-    <div class="unique-item reveal">
-      <span class="unique-num">01</span>
-      <p><strong>MCP as the native IPC protocol</strong> — not bolted on, baked in</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">02</span>
-      <p><strong>AI agents as first-class OS citizens</strong> — same access as processes</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">03</span>
-      <p><strong>A dual-kernel model</strong> — hardware kernel + agent kernel</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">04</span>
-      <p><strong>Structured UI as the primary representation</strong> — pixels are optional</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">05</span>
-      <p><strong>Generative UI at the OS level</strong> — agents create interfaces on-the-fly</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">06</span>
-      <p><strong>An AI-powered package manager</strong> that builds from source</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">07</span>
-      <p><strong>Dual-mode everything</strong> — human + agent simultaneously</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">08</span>
-      <p><strong>Transparent local/remote agent networking</strong> — location doesn't matter</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">09</span>
-      <p><strong>AI-native filesystem</strong> with semantic search baked in</p>
-    </div>
-    <div class="unique-item reveal">
-      <span class="unique-num">10</span>
-      <p><strong>Progressive enhancement boot</strong> — always works without AI</p>
-    </div>
-  </div>
+    <!-- ── SECTION 9: Networking ───────────────────────────────── -->
+    <section id="networking">
+      <div class="section-label">Subsystems</div>
+      <h2>Networking</h2>
+      <p>The Network Agent implements a full networking stack in userspace, built on <strong>smoltcp</strong> (pure Rust TCP/IP), with a novel <strong>DAP</strong> (Distributed Agent Protocol) for agent mesh communication.</p>
 
-  <div class="closing-statement reveal">
-    <p>Feinix isn't just an OS with AI features.<br>It's an OS designed <em>for</em> AI, that also happens to be great for humans.</p>
-    <span class="closing-underline"></span>
-  </div>
-</section>
+      <div class="two-col">
+        <div>
+          <h3>Network Stack</h3>
+          <ul class="feature-list">
+            <li>TCP/IP via smoltcp (pure Rust, no unsafe)</li>
+            <li>HTTP/1.1, HTTP/2, HTTP/3 (QUIC)</li>
+            <li>DNS resolver with caching</li>
+            <li>TLS 1.3 via rustls</li>
+            <li>mDNS for local device discovery</li>
+            <li>Stateful firewall with capability-gated rules</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Network Agent MCP Tools</h3>
+          <ul class="feature-list">
+            <li><code>http_get</code>, <code>http_post</code> — HTTP requests</li>
+            <li><code>open_socket</code>, <code>close_socket</code> — raw TCP/UDP</li>
+            <li><code>dns_resolve</code> — DNS lookup</li>
+            <li><code>firewall_allow</code>, <code>firewall_deny</code> — policy</li>
+            <li><code>mesh_discover</code> — find nearby Feinix nodes</li>
+            <li><code>mesh_send</code> — DAP message to remote agent</li>
+          </ul>
+        </div>
+      </div>
 
-<!-- ======================================================
-     FOOTER
-     ====================================================== -->
-<footer>
-  <div class="footer-logo"><span>🔥</span> FEINIX OS</div>
-  <div class="footer-phase">Research Phase · 2026</div>
-  <div class="footer-stats">10 research documents · ~285KB of technical documentation</div>
-  <div class="footer-links">
-    <a href="#" class="footer-link">GitHub</a>
-    <a href="#" class="footer-link">Research Docs</a>
-    <a href="#" class="footer-link">Contributing</a>
-  </div>
-  <div class="footer-sign-off">Built with curiosity. Designed for the future.</div>
-</footer>
+      <h3>DAP — Distributed Agent Protocol</h3>
+      <p>DAP enables AI agents to communicate across Feinix nodes on a local network or the internet. An agent on your laptop can seamlessly call a tool on an agent running on your home server.</p>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">DAP Protocol Stack</div>
+        </div>
+        <pre>
+Layer 4 — Application:  DAP Message (JSON + capability token)
+Layer 3 — Session:      Agent identity, routing, context propagation
+Layer 2 — Transport:    QUIC (HTTP/3 fallback: TLS 1.3 + TCP)
+Layer 1 — Network:      IP (IPv4 / IPv6)</pre>
+      </div>
 
-</main>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">json · DAP Message Format</div>
+        </div>
+        <pre>{
+  "dap_version": "0.1",
+  "message_id": "msg-7f3a9c",
+  "source": {
+    "agent_id": "display-agent",
+    "node_id": "laptop-tahaa",
+    "instance": "primary"
+  },
+  "destination": {
+    "agent_id": "inference-agent",
+    "node_id": "server-home",
+    "instance": "gpu-0"
+  },
+  "capability": "cap-tok-abc123",
+  "payload": {
+    "tool": "generate_text",
+    "params": { "prompt": "Describe this image", "max_tokens": 200 }
+  }
+}</pre>
+      </div>
+
+      <h3>Mesh Networking</h3>
+      <div class="code-block">
+        <div class="code-block-header">
+          <div class="dots"><span></span><span></span><span></span></div>
+          <div class="lang">Mesh Network Topology</div>
+        </div>
+        <pre>
+[Desktop · GPU node]  ←──DAP──→  [Laptop · primary]
+        ↑                                ↑
+       DAP                              DAP
+        ↓                                ↓
+[Home Server · storage] ←──DAP──→ [RPi · edge sensor]</pre>
+      </div>
+
+      <ul class="feature-list">
+        <li>Automatic peer discovery via mDNS on local network</li>
+        <li>Transparent routing — agents call remote tools without knowing they're remote</li>
+        <li>Capability delegation across nodes with trust chain verification</li>
+        <li>Workload distribution — offload inference to GPU node automatically</li>
+        <li>Cloud integration — extend mesh to cloud instances for burst workloads</li>
+      </ul>
+    </section>
+
+    <!-- ── SECTION 10: Roadmap ─────────────────────────────────── -->
+    <section id="roadmap">
+      <div class="section-label">Reference</div>
+      <h2>Roadmap</h2>
+      <p>Feinix development follows 9 phases, each building on the last. Phase 0 is the current stage — establishing the foundation.</p>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot">0</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 0 · Current</div>
+            <div class="timeline-title">Foundation</div>
+            <div class="timeline-desc">Rust toolchain, bootloader integration, and the earliest kernel primitives. Prove the build pipeline works end-to-end in QEMU.</div>
+            <ul class="milestone-list">
+              <li>Rust no_std kernel</li><li>Limine bootloader</li><li>QEMU target</li><li>Basic memory map</li><li>Serial output</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">1</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 1</div>
+            <div class="timeline-title">Microkernel Core</div>
+            <div class="timeline-desc">Process isolation, multi-core scheduling, IPC Tier 1 + 2, and the capability system. The hardware kernel becomes fully functional.</div>
+            <ul class="milestone-list">
+              <li>Process + threads</li><li>3-domain scheduler</li><li>IPC Tier 1 + 2</li><li>Capability tokens</li><li>Buddy + slab alloc</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">2</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 2</div>
+            <div class="timeline-title">Core System Agents</div>
+            <div class="timeline-desc">The Agent Kernel bootstraps. Init system, MCP gateway, Filesystem Agent, and Security Agent come online.</div>
+            <ul class="milestone-list">
+              <li>Agent Kernel init</li><li>MCP gateway</li><li>Filesystem Agent</li><li>Security Agent</li><li>Supervision tree</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">3</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 3</div>
+            <div class="timeline-title">Display &amp; Interaction</div>
+            <div class="timeline-desc">Visual output, FUM compositor, terminal emulator, and Input Agent. First interactive session.</div>
+            <ul class="milestone-list">
+              <li>Framebuffer driver</li><li>Display Agent</li><li>FUM compositor</li><li>Input Agent</li><li>Terminal emulator</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">4</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 4</div>
+            <div class="timeline-title">Agent Kernel</div>
+            <div class="timeline-desc">Router + Reasoner models integrated. Progressive AI boot — system boots without AI, enhances on model load.</div>
+            <ul class="milestone-list">
+              <li>Router model (1–3B)</li><li>Inference Agent</li><li>Progressive boot</li><li>Embedding Agent</li><li>Remote API Agent</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">5</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 5</div>
+            <div class="timeline-title">Networking &amp; Storage</div>
+            <div class="timeline-desc">NIC driver, full TCP/IP stack via smoltcp, Network Agent, and FeinixFS with semantic indexing.</div>
+            <ul class="milestone-list">
+              <li>virtio-net driver</li><li>smoltcp TCP/IP</li><li>Network Agent</li><li>FeinixFS</li><li>DAP v0.1</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">6</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 6</div>
+            <div class="timeline-title">Compatibility</div>
+            <div class="timeline-desc">Linux syscall translation layer, ELF loader, Wayland protocol support. Run Firefox on Feinix.</div>
+            <ul class="milestone-list">
+              <li>Linux syscall P0/P1</li><li>ELF loader</li><li>Wayland compositor</li><li>Firefox running</li><li>MCP Bridge</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">7</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 7</div>
+            <div class="timeline-title">Advanced Features</div>
+            <div class="timeline-desc">Wine integration, The Forge, DAP mesh, generative UI, and the user agent SDK for third-party development.</div>
+            <ul class="milestone-list">
+              <li>Wine layer</li><li>The Forge</li><li>DAP mesh</li><li>Generative UI</li><li>User Agent SDK</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot">8</div>
+          <div class="timeline-content">
+            <div class="timeline-phase">Phase 8</div>
+            <div class="timeline-title">Polish &amp; Release</div>
+            <div class="timeline-desc">Performance profiling, security hardening, real hardware support, installer, and public documentation.</div>
+            <ul class="milestone-list">
+              <li>Real hardware boot</li><li>Security audit</li><li>Installer</li><li>Public docs</li><li>Alpha release</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ── SECTION 11: Technical Decisions ────────────────────── -->
+    <section id="technical-decisions">
+      <div class="section-label">Reference</div>
+      <h2>Technical Decisions</h2>
+      <p>Every significant architectural choice is documented with its rationale. These are the decisions that define Feinix.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Decision</th><th>Choice</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>Kernel language</td><td>Rust (<code>no_std</code>)</td><td>Memory safety without GC; zero-cost abstractions; growing embedded/OS ecosystem</td></tr>
+            <tr><td>Kernel architecture</td><td>Microkernel</td><td>Strong isolation, modularity, recoverable services; cost: IPC overhead (mitigated by Tier 1)</td></tr>
+            <tr><td>UI format</td><td>FUM (Feinix UI Markup)</td><td>Exposes semantic structure to agents; enables generative UI; accessibility built-in</td></tr>
+            <tr><td>IPC primary</td><td>Shared memory rings</td><td>Sub-500ns latency; zero-copy; ideal for high-bandwidth streams (framebuffer, file I/O)</td></tr>
+            <tr><td>IPC secondary</td><td>Cap'n Proto binary</td><td>Zero-copy deserialization; strongly typed; 10–100× faster than JSON</td></tr>
+            <tr><td>IPC tertiary</td><td>JSON-RPC (MCP spec)</td><td>Standard protocol; LLM-native; interop with external MCP servers</td></tr>
+            <tr><td>CPU scheduler</td><td>3-domain (RT/Normal/Agent)</td><td>AI workloads need predictable CPU time without starving interactive tasks</td></tr>
+            <tr><td>Security model</td><td>Capability tokens</td><td>Unforgeable, fine-grained, delegatable; matches agent-based access patterns</td></tr>
+            <tr><td>AI integration</td><td>MCP native</td><td>Industry-standard protocol; future-proof; works with all major LLM providers</td></tr>
+            <tr><td>Package management</td><td>NL + Forge</td><td>Natural language is the native interface for AI-first OS; Forge handles source complexity</td></tr>
+            <tr><td>Linux compatibility</td><td>Syscall translation (Starnix)</td><td>Broadest app coverage; no kernel fork needed; inspired by proven Fuchsia approach</td></tr>
+            <tr><td>Windows compatibility</td><td>Wine translation layer</td><td>Leverages decades of Wine work; covers majority of Windows application base</td></tr>
+            <tr><td>Filesystem</td><td>FeinixFS (custom)</td><td>Semantic metadata built-in; CAS for deduplication; embedding-indexed search</td></tr>
+            <tr><td>Memory allocator</td><td>Buddy + slab</td><td>Battle-tested combination; buddy for page-level, slab for kernel objects</td></tr>
+            <tr><td>Bootloader</td><td>Limine</td><td>Modern, UEFI-native, actively maintained; good Rust ecosystem support</td></tr>
+            <tr><td>Network stack</td><td>smoltcp</td><td>Pure Rust, no_std compatible; runs in both kernel and userspace; formally analyzable</td></tr>
+            <tr><td>LLM runtime</td><td>llama.cpp</td><td>Widest model format support (GGUF); CPU + GPU; mature, battle-tested</td></tr>
+            <tr><td>Agent model split</td><td>Router (1–3B) + Reasoner (7–70B+)</td><td>Fast path for common ops; deep reasoning only when needed; cost-efficient</td></tr>
+            <tr><td>Supervision</td><td>Erlang-style OTP</td><td>Proven fault-tolerance model; "let it crash" + restart beats defensive coding</td></tr>
+            <tr><td>Display target</td><td>FUM compositor (custom)</td><td>Agent-accessible semantic tree; not pixel-only; enables generative UI</td></tr>
+            <tr><td>Hardware target</td><td>x86_64 first, ARM64 second</td><td>Widest developer hardware; QEMU tooling; ARM for RPi edge nodes</td></tr>
+            <tr><td>Init system</td><td>Agent Kernel (replaces systemd)</td><td>Agents supervise services natively; no separate init needed; tighter integration</td></tr>
+            <tr><td>Permission model</td><td>Agent-aware RBAC</td><td>Traditional DAC/MAC doesn't model "AI agent acting on behalf of user"</td></tr>
+            <tr><td>Inter-node protocol</td><td>DAP (custom over QUIC)</td><td>Agent-native semantics; capability propagation; transparent local/remote routing</td></tr>
+            <tr><td>Development SDK</td><td>Rust + MCP spec</td><td>Consistent with kernel language; MCP gives standard agent interface for any language</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── SECTION 12: What Makes Feinix Unique ───────────────── -->
+    <section id="unique">
+      <div class="section-label">Reference</div>
+      <h2>What Makes Feinix Unique</h2>
+
+      <ol class="diff-list">
+        <li>
+          <span class="diff-num">01</span>
+          <div class="diff-body">
+            <strong>✅ AI is the architecture, not a feature</strong>
+            <p>Every other OS bolts AI on top. Feinix builds the entire OS around agents as first-class citizens from the first line of kernel code.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">02</span>
+          <div class="diff-body">
+            <strong>✅ MCP as the universal system API</strong>
+            <p>One protocol for everything — from filesystem access to GPU inference. Any MCP-compatible client, in any language, can interact with any OS service.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">03</span>
+          <div class="diff-body">
+            <strong>✅ Dual-kernel architecture</strong>
+            <p>Hardware Kernel handles silicon with Rust's guarantees. Agent Kernel handles intelligence. Clear boundary, clear responsibilities.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">04</span>
+          <div class="diff-body">
+            <strong>✅ FUM — semantic UI, not just pixels</strong>
+            <p>Agents see the UI structurally. No guessing from screenshots. Accessibility, automation, and generative UI fall out naturally.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">05</span>
+          <div class="diff-body">
+            <strong>✅ 3-tier IPC matched to workload</strong>
+            <p>Sub-500ns shared rings for bulk data. Typed binary channels for service calls. JSON-RPC for LLM interaction. Right tool, right tier.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">06</span>
+          <div class="diff-body">
+            <strong>✅ Progressive enhancement — always works without AI</strong>
+            <p>Feinix boots and runs without any loaded model. AI enhances the experience; it never gates basic functionality.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">07</span>
+          <div class="diff-body">
+            <strong>✅ Natural language is the native package interface</strong>
+            <p>Describe what you want. The Package Agent + Forge handles the rest — including building from source and generating MCP wrappers.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">08</span>
+          <div class="diff-body">
+            <strong>✅ Agent mesh via DAP protocol</strong>
+            <p>Agents on different machines communicate transparently. Offload inference to a GPU server. Access edge sensors on a Raspberry Pi. Same API everywhere.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">09</span>
+          <div class="diff-body">
+            <strong>✅ Erlang-style fault tolerance for system services</strong>
+            <p>Crashed agents restart automatically under supervisor policies. No single agent failure can bring down the system.</p>
+          </div>
+        </li>
+        <li>
+          <span class="diff-num">10</span>
+          <div class="diff-body">
+            <strong>✅ Broad compatibility without compromise</strong>
+            <p>Linux binaries, Windows apps, macOS source ports — all wrapped with MCP interfaces. Legacy software becomes agent-accessible automatically.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="quote-block">
+        <p>"Feinix isn't just an OS with AI features. It's an OS designed <em>for</em> AI, that also happens to be great for humans."</p>
+      </div>
+
+      <h3>Value Proposition</h3>
+      <div class="audience-grid">
+        <div class="audience-card">
+          <h4>👤 Humans</h4>
+          <ul>
+            <li>Natural language for everything</li>
+            <li>AI that understands context</li>
+            <li>Generative UI on demand</li>
+            <li>Powerful without complexity</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <h4>🤖 AI Agents</h4>
+          <ul>
+            <li>Native MCP on all services</li>
+            <li>Semantic FUM tree access</li>
+            <li>Capability-safe tool use</li>
+            <li>Transparent mesh routing</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <h4>🛠 Developers</h4>
+          <ul>
+            <li>Rust SDK + MCP spec</li>
+            <li>Build once, expose everywhere</li>
+            <li>Erlang-style reliability</li>
+            <li>Forge for easy packaging</li>
+          </ul>
+        </div>
+        <div class="audience-card">
+          <h4>🔬 Researchers</h4>
+          <ul>
+            <li>Novel OS architecture</li>
+            <li>Agent system testbed</li>
+            <li>Open research platform</li>
+            <li>Reproducible builds</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-left">🔥 Feinix OS · Research Documentation · 2026</div>
+      <div class="footer-right">
+        <a href="#hero">Home</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </footer>
+
+  </main>
 </div>
 
-<!-- ======================================================
-     JAVASCRIPT
-     ====================================================== -->
 <script>
 (function () {
-  'use strict';
-
-  // ────────────────────────────────────────────────────────
-  // 1. INTERSECTION OBSERVER — SCROLL REVEAL
-  // ────────────────────────────────────────────────────────
-  const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('revealed');
-        revealObserver.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  });
-  revealElements.forEach(function (el) {
-    revealObserver.observe(el);
-  });
-
-  // ────────────────────────────────────────────────────────
-  // 2. ACTIVE NAV HIGHLIGHTING
-  // ────────────────────────────────────────────────────────
-  var navLinks = document.querySelectorAll('.nav-links a');
-  var sections = [];
-
-  navLinks.forEach(function (link) {
-    var id = link.getAttribute('href').substring(1);
-    var section = document.getElementById(id);
-    if (section) sections.push({ id: id, el: section, link: link });
-  });
-
-  function updateActiveNav() {
-    var scrollY = window.scrollY + 120;
-    var current = null;
-
-    sections.forEach(function (s) {
-      if (s.el.offsetTop <= scrollY) {
-        current = s;
-      }
-    });
-
-    navLinks.forEach(function (link) { link.classList.remove('active'); });
-    if (current) {
-      current.link.classList.add('active');
-    }
-  }
-
-  var scrollTicking = false;
-  window.addEventListener('scroll', function () {
-    if (!scrollTicking) {
-      requestAnimationFrame(function () {
-        updateActiveNav();
-        scrollTicking = false;
-      });
-      scrollTicking = true;
-    }
-  }, { passive: true });
-  updateActiveNav();
-
-  // ────────────────────────────────────────────────────────
-  // 3. MOBILE NAV TOGGLE
-  // ────────────────────────────────────────────────────────
+  // Hamburger toggle
   var hamburger = document.getElementById('hamburger');
   var sidebar = document.getElementById('sidebar');
-  var overlay = document.getElementById('sidebarOverlay');
+  var overlay = document.getElementById('overlay');
 
-  function openNav() {
+  function openSidebar() {
     sidebar.classList.add('open');
-    overlay.classList.add('open');
-    hamburger.classList.add('open');
+    overlay.classList.add('visible');
     document.body.style.overflow = 'hidden';
   }
-
-  function closeNav() {
+  function closeSidebar() {
     sidebar.classList.remove('open');
-    overlay.classList.remove('open');
-    hamburger.classList.remove('open');
+    overlay.classList.remove('visible');
     document.body.style.overflow = '';
   }
 
   hamburger.addEventListener('click', function () {
-    if (sidebar.classList.contains('open')) {
-      closeNav();
-    } else {
-      openNav();
-    }
+    sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
   });
+  overlay.addEventListener('click', closeSidebar);
 
-  overlay.addEventListener('click', closeNav);
-
-  // ────────────────────────────────────────────────────────
-  // 4. SMOOTH SCROLL ON NAV LINK CLICK
-  // ────────────────────────────────────────────────────────
+  // Active nav link on scroll
+  var navLinks = document.querySelectorAll('.sidebar-nav a[href^="#"]');
+  var sections = [];
   navLinks.forEach(function (link) {
-    link.addEventListener('click', function (e) {
-      e.preventDefault();
-      var targetId = this.getAttribute('href').substring(1);
-      var target = document.getElementById(targetId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-      // Close mobile nav if open
-      if (window.innerWidth < 1024) {
-        closeNav();
-      }
-    });
+    var id = link.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if (el) sections.push({ id: id, el: el, link: link });
   });
 
-  // Hero scroll indicator click
-  var scrollIndicator = document.querySelector('.scroll-indicator');
-  if (scrollIndicator) {
-    scrollIndicator.style.cursor = 'pointer';
-    scrollIndicator.addEventListener('click', function () {
-      var firstSection = document.getElementById('what-is-feinix');
-      if (firstSection) {
-        firstSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  function onScroll() {
+    var scrollY = window.scrollY + 120;
+    var active = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].el.offsetTop <= scrollY) {
+        active = sections[i];
       }
-    });
+    }
+    navLinks.forEach(function (l) { l.classList.remove('active'); });
+    if (active) active.link.classList.add('active');
   }
 
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Close sidebar on nav link click (mobile)
+  navLinks.forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (window.innerWidth <= 768) closeSidebar();
+    });
+  });
 })();
 </script>
 </body>
